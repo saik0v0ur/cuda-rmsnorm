@@ -1,24 +1,37 @@
-[{"stream_name":"stderr","time":1.102279917,"data":"Cloning into '/tmp/tmpqp86bscp/repo'...\n"}
-,{"stream_name":"stdout","time":1.59960276,"data":"gpu: Tesla T4\n"}
-,{"stream_name":"stdout","time":1.599641063,"data":"commit: e18ad229613504f2477c5630510eeb3fee298aaf\n"}
-,{"stream_name":"stdout","time":1.601738522,"data":"== rmsnorm_v1.cu\n"}
-,{"stream_name":"stdout","time":6.370623654,"data":"rmsnorm_v1,1,512,47.136,1.068e-07,ok\n"}
-,{"stream_name":"stdout","time":6.941837018,"data":"rmsnorm_v1,64,512,165.936,5.543e-07,ok\n"}
-,{"stream_name":"stdout","time":7.5181853400000005,"data":"rmsnorm_v1,1024,512,509.376,6.455e-07,ok\n"}
-,{"stream_name":"stdout","time":8.045595923,"data":"rmsnorm_v1,1,2048,106.496,1.683e-07,ok\n"}
-,{"stream_name":"stdout","time":8.607714265,"data":"rmsnorm_v1,64,2048,560.528,9.005e-07,ok\n"}
-,{"stream_name":"stdout","time":9.323668676,"data":"rmsnorm_v1,1024,2048,2498.688,1.184e-06,ok\n"}
-,{"stream_name":"stdout","time":9.750384059,"data":"rmsnorm_v1,1,4096,139.136,2.969e-07,ok\n"}
-,{"stream_name":"stdout","time":10.226276582,"data":"rmsnorm_v1,64,4096,740.320,1.211e-06,ok\n"}
-,{"stream_name":"stdout","time":10.944159603,"data":"rmsnorm_v1,1024,4096,2692.320,1.507e-06,ok\n"}
-,{"stream_name":"stdout","time":11.395693872,"data":"rmsnorm_v1,1,8192,268.096,6.053e-07,ok\n"}
-,{"stream_name":"stdout","time":11.917083024,"data":"rmsnorm_v1,64,8192,1423.360,1.823e-06,ok\n"}
-,{"stream_name":"stdout","time":12.910157685,"data":"rmsnorm_v1,1024,8192,5234.736,2.430e-06,ok\n"}
-,{"stream_name":"stdout","time":12.912350798,"data":"wrote results.csv: {'ok': 12}\n"}
-,{"stream_name":"stderr","time":15.385292595,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":15.385324408,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":15.66390417,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":15.663929218,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":17.348710325,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
-,{"stream_name":"stderr","time":18.377703194,"data":"[NbConvertApp] Writing 296518 bytes to __results__.html\n"}
+[{"stream_name":"stderr","time":0.924961109,"data":"Cloning into '/tmp/tmpe3sddlkw/repo'...\n"}
+,{"stream_name":"stdout","time":1.519268367,"data":"gpu: Tesla T4\n"}
+,{"stream_name":"stdout","time":1.5193057570000001,"data":"commit: 92420520f123272adc52fd281767d6f9d321818d\n"}
+,{"stream_name":"stdout","time":1.52126626,"data":"== rmsnorm_v1.cu\n"}
+,{"stream_name":"stdout","time":6.116824716,"data":"rmsnorm_v1,1,512,37.968,1.068e-07,ok\n"}
+,{"stream_name":"stdout","time":6.684717869,"data":"rmsnorm_v1,64,512,196.592,5.543e-07,ok\n"}
+,{"stream_name":"stdout","time":7.27863536,"data":"rmsnorm_v1,1024,512,594.032,6.455e-07,ok\n"}
+,{"stream_name":"stdout","time":7.821394241,"data":"rmsnorm_v1,1,2048,120.272,1.683e-07,ok\n"}
+,{"stream_name":"stdout","time":8.380372257,"data":"rmsnorm_v1,64,2048,578.512,9.005e-07,ok\n"}
+,{"stream_name":"stdout","time":9.033294096,"data":"rmsnorm_v1,1024,2048,2063.376,1.184e-06,ok\n"}
+,{"stream_name":"stdout","time":9.454636562,"data":"rmsnorm_v1,1,4096,135.168,2.969e-07,ok\n"}
+,{"stream_name":"stdout","time":9.917635172,"data":"rmsnorm_v1,64,4096,718.848,1.211e-06,ok\n"}
+,{"stream_name":"stdout","time":10.618355726,"data":"rmsnorm_v1,1024,4096,2657.216,1.507e-06,ok\n"}
+,{"stream_name":"stdout","time":11.056565073,"data":"rmsnorm_v1,1,8192,266.224,6.053e-07,ok\n"}
+,{"stream_name":"stdout","time":11.588714283,"data":"rmsnorm_v1,64,8192,1435.712,1.823e-06,ok\n"}
+,{"stream_name":"stdout","time":12.565698218,"data":"rmsnorm_v1,1024,8192,5262.832,2.430e-06,ok\n"}
+,{"stream_name":"stdout","time":12.565743777,"data":"== rmsnorm_v2.cu\n"}
+,{"stream_name":"stdout","time":15.633801487,"data":"rmsnorm_v2,1,512,9.472,1.268e-07,ok\n"}
+,{"stream_name":"stdout","time":16.170964239,"data":"rmsnorm_v2,64,512,8.384,2.146e-07,ok\n"}
+,{"stream_name":"stdout","time":16.722881025,"data":"rmsnorm_v2,1024,512,29.200,2.206e-07,ok\n"}
+,{"stream_name":"stdout","time":17.265013639,"data":"rmsnorm_v2,1,2048,8.160,1.500e-07,ok\n"}
+,{"stream_name":"stdout","time":17.770728611,"data":"rmsnorm_v2,64,2048,8.192,2.080e-07,ok\n"}
+,{"stream_name":"stdout","time":18.28956564,"data":"rmsnorm_v2,1024,2048,77.824,2.248e-07,ok\n"}
+,{"stream_name":"stdout","time":18.73717014,"data":"rmsnorm_v2,1,4096,8.160,1.091e-07,ok\n"}
+,{"stream_name":"stdout","time":19.259048156,"data":"rmsnorm_v2,64,4096,10.640,2.002e-07,ok\n"}
+,{"stream_name":"stdout","time":19.892656614,"data":"rmsnorm_v2,1024,4096,184.320,2.340e-07,ok\n"}
+,{"stream_name":"stdout","time":20.346180101,"data":"rmsnorm_v2,1,8192,10.688,1.343e-07,ok\n"}
+,{"stream_name":"stdout","time":20.819350355,"data":"rmsnorm_v2,64,8192,16.176,1.995e-07,ok\n"}
+,{"stream_name":"stdout","time":21.545672078,"data":"rmsnorm_v2,1024,8192,427.024,2.534e-07,ok\n"}
+,{"stream_name":"stdout","time":21.547993214999998,"data":"wrote results.csv: {'ok': 24}\n"}
+,{"stream_name":"stderr","time":23.886041179,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":23.8860739,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":24.140925839,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":24.140949025,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":25.671460609,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":26.636060248,"data":"[NbConvertApp] Writing 296518 bytes to __results__.html\n"}
 ]
