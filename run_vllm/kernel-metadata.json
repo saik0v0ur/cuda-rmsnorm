@@ -1,0 +1,14 @@
+{
+  "id": "supersmartforce/cuda-rmsnorm-vllm",
+  "title": "cuda-rmsnorm-vllm",
+  "code_file": "vllm_check.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
