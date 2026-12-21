@@ -1,0 +1,24 @@
+[{"stream_name":"stderr","time":1.102279917,"data":"Cloning into '/tmp/tmpqp86bscp/repo'...\n"}
+,{"stream_name":"stdout","time":1.59960276,"data":"gpu: Tesla T4\n"}
+,{"stream_name":"stdout","time":1.599641063,"data":"commit: e18ad229613504f2477c5630510eeb3fee298aaf\n"}
+,{"stream_name":"stdout","time":1.601738522,"data":"== rmsnorm_v1.cu\n"}
+,{"stream_name":"stdout","time":6.370623654,"data":"rmsnorm_v1,1,512,47.136,1.068e-07,ok\n"}
+,{"stream_name":"stdout","time":6.941837018,"data":"rmsnorm_v1,64,512,165.936,5.543e-07,ok\n"}
+,{"stream_name":"stdout","time":7.5181853400000005,"data":"rmsnorm_v1,1024,512,509.376,6.455e-07,ok\n"}
+,{"stream_name":"stdout","time":8.045595923,"data":"rmsnorm_v1,1,2048,106.496,1.683e-07,ok\n"}
+,{"stream_name":"stdout","time":8.607714265,"data":"rmsnorm_v1,64,2048,560.528,9.005e-07,ok\n"}
+,{"stream_name":"stdout","time":9.323668676,"data":"rmsnorm_v1,1024,2048,2498.688,1.184e-06,ok\n"}
+,{"stream_name":"stdout","time":9.750384059,"data":"rmsnorm_v1,1,4096,139.136,2.969e-07,ok\n"}
+,{"stream_name":"stdout","time":10.226276582,"data":"rmsnorm_v1,64,4096,740.320,1.211e-06,ok\n"}
+,{"stream_name":"stdout","time":10.944159603,"data":"rmsnorm_v1,1024,4096,2692.320,1.507e-06,ok\n"}
+,{"stream_name":"stdout","time":11.395693872,"data":"rmsnorm_v1,1,8192,268.096,6.053e-07,ok\n"}
+,{"stream_name":"stdout","time":11.917083024,"data":"rmsnorm_v1,64,8192,1423.360,1.823e-06,ok\n"}
+,{"stream_name":"stdout","time":12.910157685,"data":"rmsnorm_v1,1024,8192,5234.736,2.430e-06,ok\n"}
+,{"stream_name":"stdout","time":12.912350798,"data":"wrote results.csv: {'ok': 12}\n"}
+,{"stream_name":"stderr","time":15.385292595,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":15.385324408,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":15.66390417,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":15.663929218,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":17.348710325,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":18.377703194,"data":"[NbConvertApp] Writing 296518 bytes to __results__.html\n"}
+]
