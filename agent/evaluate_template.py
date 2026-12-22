@@ -7,22 +7,33 @@ does not install vllm.
 
 Every candidate is the full source of a kernel file with the same interface as
 kernels/rmsnorm_fp16.cu, rmsnorm_fp16(x, weight, eps) -> Tensor, built with
-torch.utils.cpp_extension.load_inline. fill() always puts the seed kernel first,
-as candidate 0, so every speedup compares kernels on the same GPU in the same
-session.
+torch.utils.cpp_extension.load_inline. fill() always puts the seed kernel first
+(candidate 0) and an unchanged copy of it second (candidate 1, the control),
+so every run measures its own noise.
 
-Each candidate runs in its own subprocess (this file again, with --child),
-with TIMEOUT_S for everything: compile, check and timing. The child
-  1. compiles; on failure keeps the last ERROR_LINES lines of the compiler output
-  2. checks every size against the PyTorch reference (atol 1e-2, rtol 2e-3),
-     plus output shape, dtype and device, no NaN or inf, and inputs unchanged
-  3. if every size passes, times every size as run_vllm_swap/swap.py does:
-     CUDA events around a loop of 200 calls, 10 repeats, median and spread
-A child that crashes, hangs or is killed is recorded, never fatal: the parent
-never touches the GPU itself.
+Each candidate gets two subprocesses (this file again), so a crash or hang
+never takes down the run, and the parent never touches the GPU itself:
+  --compile  (COMPILE_TIMEOUT_S) build with load_inline; on failure keep the
+             last ERROR_LINES lines of compiler output
+  --eval     (EVAL_TIMEOUT_S) load the built candidate and the built seed (no
+             rebuild), then
+               check: every size, CHECK_SEEDS random inputs each, against the
+               PyTorch reference (atol 1e-2, rtol 2e-3), plus output shape,
+               dtype and device, no NaN or inf, inputs unchanged. Before every
+               call the output-sized block is filled with NaN and freed, so a
+               kernel that skips writing cannot pass on a stale buffer.
+               time: if every check passes, the TIMED sizes, candidate and
+               seed alternating in ABBA blocks of BENCH_CALLS calls inside this
+               one process, so GPU clock drift cancels in the ratio.
+After a timeout or crash a fresh process checks that the GPU still works.
+
+Scoring: a TIMED size counts only if the seed takes >= MIN_SEED_US there
+(measured in candidate 0's run). A candidate is "better" only if its geomean
+speedup over those sizes is >= BETTER_MIN and beats the control's by >=
+BETTER_MARGIN.
 
 Writes /kaggle/working/results.json (rewritten after every candidate, so a
-partial run still leaves results) and one log per candidate in
+partial run still leaves results) and per-phase logs in
 /kaggle/working/eval_logs/. Status per candidate: ok, compile_error,
 wrong_output, timeout or crash. Environment variables are never printed.
 """
@@ -44,15 +55,23 @@ CANDIDATES_JSON = "__CANDIDATES_JSON__"
 
 OUT = Path(os.environ.get("OUT_DIR", "/kaggle/working"))
 DEVICE = os.environ.get("EVAL_DEVICE", "cuda")  # only changed to test off-GPU
-TIMEOUT_S = 120
-TUNING_HIDDEN = [896, 4096]
-HELDOUT_HIDDEN = [2048, 900]  # 900 is not divisible by 8
-TOKENS = [1, 64, 1024]
+COMPILE_TIMEOUT_S = 240
+EVAL_TIMEOUT_S = 90  # check + timing
+PROBE_TIMEOUT_S = 60
+# (tokens, hidden, set). Timed and scored, if the seed takes >= MIN_SEED_US:
+TIMED = [(1024, 4096, "tuning"), (4096, 4096, "tuning"), (4096, 896, "tuning"),
+         (2048, 2048, "heldout"), (4096, 900, "heldout")]  # 900 is not divisible by 8
+# Checked for correctness only, never timed:
+CHECK_ONLY = [(1, 896, "tuning"), (64, 896, "tuning"), (1, 4096, "tuning"),
+              (64, 4096, "tuning"), (1, 2048, "heldout"), (1, 900, "heldout")]
+CHECK_SEEDS = 3
+MIN_SEED_US = 30.0
+BETTER_MIN, BETTER_MARGIN = 1.05, 0.03
+SEED_INDEX, CONTROL_INDEX = 0, 1
 EPS = 1e-6  # Qwen2.5's rms_norm_eps
 ATOL, RTOL = 1e-2, 2e-3
-BENCH_CALLS, BENCH_REPEATS = 200, 10
+BENCH_CALLS, BENCH_REPEATS = 200, 10  # BENCH_REPEATS blocks of each kernel per size
 ERROR_LINES, ERROR_CHARS = 40, 4000
-PROBE_TIMEOUT_S = 60
 DECLARATION = "torch::Tensor rmsnorm_fp16(torch::Tensor x, torch::Tensor weight, double eps);"
 
 # Credential shapes fill() refuses to embed: a Kaggle key (32 hex digits),
@@ -76,14 +95,16 @@ def find_secrets(text):
 
 
 def fill(candidates, seed_source, template_text=None):
-    """Return this template with the seed as candidate 0 and then `candidates`
-    embedded. Each candidate is a source string or a {"name", "source"} dict."""
+    """Return this template with the seed (0), the seed again as the control (1),
+    then `candidates` embedded. Each candidate is a source string or a
+    {"name", "source"} dict."""
     marker = 'CANDIDATES_JSON = "__CANDIDATES' + '_JSON__"'  # split so only the real line matches
     text = template_text if template_text is not None else Path(__file__).read_text()
     if text.count(marker) != 1:
         raise ValueError("template must contain the CANDIDATES_JSON placeholder line exactly once")
-    entries = [{"name": "seed", "source": seed_source}]
-    for i, c in enumerate(candidates, 1):
+    entries = [{"name": "seed", "source": seed_source},
+               {"name": "seed_copy", "source": seed_source}]
+    for i, c in enumerate(candidates, len(entries)):
         entry = {"name": f"candidate_{i}", "source": c} if isinstance(c, str) else dict(c)
         if not isinstance(entry.get("source"), str) or not entry["source"].strip():
             raise ValueError(f"candidate {i} has no source")
@@ -113,12 +134,6 @@ def size_key(tokens, hidden):
     return f"{tokens}x{hidden}"
 
 
-def all_sizes():
-    """(tokens, hidden, set) for every checked and timed size."""
-    return [(t, h, s) for s, hs in (("tuning", TUNING_HIDDEN), ("heldout", HELDOUT_HIDDEN))
-            for h in hs for t in TOKENS]
-
-
 def write_json(path, data):
     """Write atomically, so a reader never sees half a file."""
     tmp = Path(str(path) + ".tmp")
@@ -126,7 +141,11 @@ def write_json(path, data):
     os.replace(tmp, path)
 
 
-# ------------------------------------------------------------------ child
+def geomean(values):
+    return math.exp(sum(map(math.log, values)) / len(values)) if values else None
+
+
+# ------------------------------------------------------------------ children
 
 def reference(x, weight, eps):
     import torch
@@ -142,8 +161,9 @@ def sync():
         torch.cuda.synchronize()
 
 
-def compile_candidate(source, index):
-    """Build with load_inline. Raises with the compiler output on failure."""
+def load_ext(index, build_dir):
+    """Build (or, if build_dir already holds this exact build, just load)
+    candidate `index`. Raises with the compiler output on failure."""
     import shutil
     from torch.utils.cpp_extension import is_ninja_available, load_inline
 
@@ -152,11 +172,27 @@ def compile_candidate(source, index):
     if not is_ninja_available():
         # Internet is off on the evaluation kernel, so installing it is not an option.
         raise RuntimeError("ninja is not available; load_inline cannot build")
-    build_dir = tempfile.mkdtemp(prefix=f"cand{index}_build_")
+    Path(build_dir).mkdir(parents=True, exist_ok=True)
+    # Same name, sources and flags in the same directory: the second call finds
+    # ninja's outputs up to date and only loads the module.
     # verbose=False makes load_inline put the compiler output in the exception.
-    return load_inline(name=f"cand{index}_ext", cpp_sources=DECLARATION, cuda_sources=source,
+    return load_inline(name=f"cand{index}_ext", cpp_sources=DECLARATION,
+                       cuda_sources=load_candidates()[index]["source"],
                        functions=["rmsnorm_fp16"], extra_cuda_cflags=["-O3"],
-                       build_directory=build_dir, verbose=False)
+                       build_directory=str(build_dir), verbose=False)
+
+
+def child_compile(index, build_dir, result_path):
+    result = {"phase": "compile"}
+    write_json(result_path, result)
+    start = time.perf_counter()
+    try:
+        load_ext(index, build_dir)
+        result["status"] = "compiled"
+    except Exception as exc:
+        result.update(status="compile_error", error=tail(str(exc) or traceback.format_exc()))
+    result["compile_s"] = round(time.perf_counter() - start, 1)
+    write_json(result_path, result)
 
 
 def cuda_usable():
@@ -172,21 +208,25 @@ def cuda_usable():
         return False
 
 
-def check_size(ext, tokens, hidden):
-    """One size against the reference. Returns a dict; raises only if the
-    candidate's call raised (the caller decides whether that is a crash)."""
+def check_size(ext, tokens, hidden, seed):
+    """One size and input seed against the reference. Returns a dict; raises
+    only if the candidate's call raised (the caller decides what that means)."""
     import torch
 
-    gen = torch.Generator(device="cpu").manual_seed(1000 * hidden + tokens)
+    gen = torch.Generator(device="cpu").manual_seed(seed)
     x = torch.randn(tokens, hidden, generator=gen).to(DEVICE, torch.float16)
     weight = (torch.rand(hidden, generator=gen) + 0.5).to(DEVICE, torch.float16)
     x_before, w_before = x.clone(), weight.clone()
     expected = reference(x, weight, EPS)
 
+    # Hand the allocator an output-sized block full of NaN, so the candidate's
+    # output most likely reuses it: unwritten elements then fail the check.
+    poison = torch.full((tokens, hidden), float("nan"), device=DEVICE, dtype=torch.float16)
+    del poison
     y = ext.rmsnorm_fp16(x, weight, EPS)
     sync()
 
-    row = {"tokens": tokens, "hidden": hidden, "passed": False}
+    row = {"tokens": tokens, "hidden": hidden, "seed": seed, "passed": False}
     if not isinstance(y, torch.Tensor):
         return {**row, "reason": f"returned {type(y).__name__}, not a Tensor"}
     if tuple(y.shape) != (tokens, hidden):
@@ -223,41 +263,51 @@ def loop_us(fn, x, w):
     return start.elapsed_time(stop) * 1000.0 / BENCH_CALLS
 
 
-def bench_size(ext, tokens, hidden):
+def spread_pct(values):
+    return round(100 * (max(values) - min(values)) / statistics.median(values), 1)
+
+
+def ab_time(seed_ext, cand_ext, tokens, hidden):
+    """Seed (A) and candidate (B) in ABBA order, BENCH_REPEATS blocks each, so
+    a slow drift in GPU clocks hits both equally."""
     import torch
 
     torch.manual_seed(0)
     weight = (torch.rand(hidden, device=DEVICE) + 0.5).half()
     x = torch.randn(tokens, hidden, device=DEVICE, dtype=torch.float16)
+    fns = {"a": lambda x, w: seed_ext.rmsnorm_fp16(x, w, EPS),
+           "b": lambda x, w: cand_ext.rmsnorm_fp16(x, w, EPS)}
+    loop_us(fns["a"], x, weight)  # warm-up
+    loop_us(fns["b"], x, weight)
+    times = {"a": [], "b": []}
+    for r in range(BENCH_REPEATS):
+        for which in ("ab" if r % 2 == 0 else "ba"):
+            times[which].append(loop_us(fns[which], x, weight))
+    a, b = times["a"], times["b"]
+    ratios = [ta / tb for ta, tb in zip(a, b)]  # per adjacent pair
+    return {"seed_median_us": round(statistics.median(a), 3),
+            "median_us": round(statistics.median(b), 3),
+            "speedup": round(statistics.median(a) / statistics.median(b), 4),
+            "pair_speedup_min": round(min(ratios), 4), "pair_speedup_max": round(max(ratios), 4),
+            "pair_spread_pct": spread_pct(ratios),
+            "seed_spread_pct": spread_pct(a), "spread_pct": spread_pct(b)}
 
-    def mine(x, w):
-        return ext.rmsnorm_fp16(x, w, EPS)
 
-    loop_us(mine, x, weight)  # warm-up
-    times = [loop_us(mine, x, weight) for _ in range(BENCH_REPEATS)]
-    med = statistics.median(times)
-    return {"median_us": round(med, 3), "min_us": round(min(times), 3),
-            "max_us": round(max(times), 3),
-            "spread_pct": round(100 * (max(times) - min(times)) / med, 1)}
-
-
-def child(index, result_path):
-    """Evaluate one candidate, saving progress to result_path after every
-    phase so the parent knows how far a hung or crashed child got."""
-    result = {"phase": "compile"}
+def child_eval(index, build_dir, seed_dir, result_path):
+    """Check, then time against the seed. Progress is saved after every step
+    so the parent knows how far a hung or crashed child got."""
+    result = {"phase": "load"}
     save = lambda: write_json(result_path, result)  # noqa: E731
     save()
-    source = load_candidates()[index]["source"]
-
-    start = time.perf_counter()
     try:
-        ext = compile_candidate(source, index)
-    except Exception as exc:
-        result.update(status="compile_error", error=tail(str(exc) or traceback.format_exc()),
-                      compile_s=round(time.perf_counter() - start, 1))
+        ext = load_ext(index, build_dir)
+        seed_ext = None if seed_dir == "-" else (
+            ext if index == SEED_INDEX else load_ext(SEED_INDEX, seed_dir))
+    except Exception:
+        result.update(status="crash", error=tail("loading the built module failed:\n"
+                                                 + traceback.format_exc()))
         save()
         return
-    result["compile_s"] = round(time.perf_counter() - start, 1)
 
     import torch
 
@@ -267,41 +317,48 @@ def child(index, result_path):
                       cuda=torch.version.cuda)
     save()
     checks, raised = [], []
-    for tokens, hidden, which in all_sizes():
-        try:
-            row = check_size(ext, tokens, hidden)
-        except Exception:
-            text = traceback.format_exc()
-            row = {"tokens": tokens, "hidden": hidden, "passed": False,
-                   "reason": "raised: " + tail(text, lines=3, chars=500)}
-            raised.append(text)
-            if not cuda_usable():
-                checks.append({**row, "set": which})
-                result.update(checks=checks, status="crash",
-                              error=tail("CUDA context unusable after the candidate raised:\n"
-                                         + text))
-                save()
-                return
-        checks.append({**row, "set": which})
+    for tokens, hidden, which in CHECK_ONLY + TIMED:
+        for s in range(CHECK_SEEDS):
+            seed = 1_000_003 * s + 10_007 * tokens + hidden
+            try:
+                row = check_size(ext, tokens, hidden, seed)
+            except Exception:
+                text = traceback.format_exc()
+                row = {"tokens": tokens, "hidden": hidden, "seed": seed, "passed": False,
+                       "reason": "raised: " + tail(text, lines=3, chars=500)}
+                raised.append(text)
+                if not cuda_usable():
+                    checks.append({**row, "set": which})
+                    result.update(checks=checks, status="crash",
+                                  error=tail("CUDA context unusable after the candidate raised:\n"
+                                             + text))
+                    save()
+                    return
+            checks.append({**row, "set": which})
         result["checks"] = checks
         save()
 
     failed = [c for c in checks if not c["passed"]]
     if failed:
-        lines = [f"{c['tokens']}x{c['hidden']} ({c['set']}): {c['reason']}" for c in failed]
+        lines = [f"{c['tokens']}x{c['hidden']} ({c['set']}, seed {c['seed']}): {c['reason']}"
+                 for c in failed]
         if raised:
             lines += ["", "first exception:", raised[0]]
         result.update(status="wrong_output", error=tail("\n".join(lines)))
         save()
         return
 
+    if seed_ext is None:
+        result.update(status="ok", phase="done", note="seed unavailable: checked, not timed")
+        save()
+        return
     result["phase"] = "timing"
     save()
     timings = {}
     try:
-        for tokens, hidden, which in all_sizes():
+        for tokens, hidden, which in TIMED:
             timings[size_key(tokens, hidden)] = {"tokens": tokens, "hidden": hidden, "set": which,
-                                                 **bench_size(ext, tokens, hidden)}
+                                                 **ab_time(seed_ext, ext, tokens, hidden)}
             result["timings"] = timings
             save()
     except Exception:
@@ -310,6 +367,13 @@ def child(index, result_path):
         return
     result.update(status="ok", phase="done")
     save()
+
+
+def probe():
+    import torch
+
+    (torch.ones(1024, device=DEVICE) * 2).sum().item()
+    sync()
 
 
 # ------------------------------------------------------------------ parent
@@ -339,77 +403,98 @@ def run_child(args, log_path, timeout):
             return None, kill_group(proc)
 
 
-def gpu_probe(log_dir, label):
-    """Can a fresh process still use the GPU? Run after a timeout or crash."""
-    code, _ = run_child(["--probe"], log_dir / f"probe_after_{label}.log", PROBE_TIMEOUT_S)
-    return code == 0
-
-
-def probe():
-    import torch
-
-    (torch.ones(1024, device=DEVICE) * 2).sum().item()
-    sync()
-
-
-def evaluate_one(index, candidate, log_dir, work_dir):
-    result_path = work_dir / f"result_{index}.json"
-    log_path = log_dir / f"candidate_{index}.log"
-    start = time.perf_counter()
-    code, reaped = run_child(["--child", str(index), str(result_path)], log_path, TIMEOUT_S)
-    seconds = round(time.perf_counter() - start, 1)
+def run_phase(phase, args, index, log_dir, work_dir, timeout):
+    """One child phase. Returns (status or None, result dict, failure text)."""
+    result_path = work_dir / f"result_{index}_{phase}.json"
+    log_path = log_dir / f"candidate_{index}_{phase}.log"
+    code, reaped = run_child([f"--{phase}", str(index), *args, str(result_path)],
+                             log_path, timeout)
     try:
         r = json.loads(result_path.read_text())
     except (OSError, ValueError):
         r = {}
     log_tail = tail(log_path.read_text(errors="replace")) if log_path.exists() else ""
-
-    out = {"index": index, "name": candidate["name"], "seconds": seconds, "exit_code": code}
+    where = f"in phase '{r.get('phase', 'start')}'"
     if code is None:
-        phase = r.get("phase", "start")
-        out.update(status="timeout", error=tail(f"killed after {TIMEOUT_S} s in phase '{phase}'"
-                                                 + ("" if reaped else " (process not reaped)")
-                                                 + ("\n" + log_tail if log_tail else "")))
-    elif r.get("status"):
-        out.update(status=r["status"], error=r.get("error", ""))
-    else:
-        how = f"killed by signal {-code}" if code < 0 else f"exit code {code}"
-        out.update(status="crash", error=tail(f"child ended with {how} in phase "
-                                              f"'{r.get('phase', 'start')}' and no result"
-                                              + ("\n" + log_tail if log_tail else "")))
-    for key in ("compile_s", "gpu", "torch", "cuda", "checks", "timings"):
+        text = f"killed after {timeout} s {where}" + ("" if reaped else " (process not reaped)")
+        return "timeout", r, tail(text + ("\n" + log_tail if log_tail else ""))
+    if r.get("status"):
+        return r["status"], r, r.get("error", "")
+    how = f"killed by signal {-code}" if code < 0 else f"exit code {code}"
+    text = f"child ended with {how} {where} and no result"
+    return "crash", r, tail(text + ("\n" + log_tail if log_tail else ""))
+
+
+def evaluate_one(index, candidate, log_dir, work_dir, seed_dir):
+    build_dir = work_dir / f"build_{index}"
+    out = {"index": index, "name": candidate["name"]}
+    start = time.perf_counter()
+    status, r, error = run_phase("compile", [str(build_dir)], index, log_dir, work_dir,
+                                 COMPILE_TIMEOUT_S)
+    out["compile_s"] = r.get("compile_s", round(time.perf_counter() - start, 1))
+    if status == "compiled":
+        if index == SEED_INDEX:
+            seed_dir = build_dir
+        status, r, error = run_phase("eval", [str(build_dir), str(seed_dir or "-")], index,
+                                     log_dir, work_dir, EVAL_TIMEOUT_S)
+        if status == "timeout":
+            error = error.replace("killed after", "killed in check+timing after", 1)
+    elif status == "timeout":
+        error = error.replace("killed after", "killed while compiling after", 1)
+    out.update(status=status, error=error, seconds=round(time.perf_counter() - start, 1))
+    for key in ("gpu", "torch", "cuda", "note", "checks", "timings"):
         if key in r:
             out[key] = r[key]
     return out
 
 
-def add_speedups(results):
-    """speedup_vs_0 per size (candidate 0's median / this median), and the
-    geometric mean of it over the tuning and held-out sizes."""
-    base = results[0].get("timings") if results and results[0]["status"] == "ok" else None
+def score(results):
+    """Pick the scored sizes from the seed's own run, then the geomean speedup
+    of every timed candidate over them, and whether it counts as better."""
+    seed = results[SEED_INDEX] if results else None
+    base = seed.get("timings") if seed and seed["status"] == "ok" else None
+    scored = [] if not base else [k for k, t in base.items()
+                                  if t["seed_median_us"] >= MIN_SEED_US]
+    control = results[CONTROL_INDEX] if len(results) > CONTROL_INDEX else None
     for r in results:
-        r["speedup_vs_0"] = {}
-        r["geomean_speedup_vs_0"] = {"tuning": None, "heldout": None}
-        if not base or r["status"] != "ok":
+        t = r.get("timings") if r["status"] == "ok" else None
+        r["speedup"] = {k: v["speedup"] for k, v in t.items()} if t else {}
+        r["score"] = None
+        if not t or not scored:
             continue
-        by_set = {"tuning": [], "heldout": []}
-        for key, t in r["timings"].items():
-            s = base[key]["median_us"] / t["median_us"]
-            r["speedup_vs_0"][key] = round(s, 3)
-            by_set[t["set"]].append(s)
-        for which, values in by_set.items():
-            if values:
-                r["geomean_speedup_vs_0"][which] = round(
-                    math.exp(sum(map(math.log, values)) / len(values)), 3)
-
-
-def report(results, path):
-    print(f"\n{'#':>2} {'name':24s} {'status':13s} {'time':>7s}  geomean vs 0 (tuning / held-out)")
+        vals = [t[k]["speedup"] for k in scored if k in t]
+        by_set = {s: geomean([t[k]["speedup"] for k in scored if k in t and t[k]["set"] == s])
+                  for s in ("tuning", "heldout")}
+        r["score"] = {"geomean_speedup": round(geomean(vals), 4),
+                      "geomean_tuning": by_set["tuning"] and round(by_set["tuning"], 4),
+                      "geomean_heldout": by_set["heldout"] and round(by_set["heldout"], 4),
+                      "speedup_min": round(min(vals), 4), "speedup_max": round(max(vals), 4),
+                      "max_pair_spread_pct": max(t[k]["pair_spread_pct"] for k in scored if k in t)}
+    control_g = (control or {}).get("score") and control["score"]["geomean_speedup"]
     for r in results:
-        g = r.get("geomean_speedup_vs_0", {})
-        fmt = lambda v: "-" if v is None else f"{v:.3f}x"  # noqa: E731
+        if r["index"] in (SEED_INDEX, CONTROL_INDEX):
+            r["better"] = None  # not a candidate
+        else:
+            g = r["score"] and r["score"]["geomean_speedup"]
+            r["better"] = bool(g and control_g and g >= BETTER_MIN
+                               and g >= control_g + BETTER_MARGIN)
+    excluded = {} if not base else {k: t["seed_median_us"] for k, t in base.items()
+                                    if k not in scored}
+    return {"scored_sizes": scored, "excluded_sizes_seed_us": excluded,
+            "control_geomean": control_g}
+
+
+def report(summary, path):
+    print(f"\nscored sizes: {', '.join(summary['scored_sizes']) or 'none'}"
+          f"   control geomean: {summary['control_geomean']}")
+    print(f"{'#':>2} {'name':24s} {'status':13s} {'time':>7s}  geomean (range)          better")
+    for r in summary["candidates"]:
+        s = r.get("score")
+        g = "-" if not s else (f"{s['geomean_speedup']:.3f}x "
+                               f"({s['speedup_min']:.3f}-{s['speedup_max']:.3f})")
+        better = "-" if r.get("better") is None else ("YES" if r["better"] else "no")
         print(f"{r['index']:2d} {r['name'][:24]:24s} {r['status']:13s} {r['seconds']:6.1f}s  "
-              f"{fmt(g.get('tuning'))} / {fmt(g.get('heldout'))}")
+              f"{g:24s} {better}")
     print(f"\nwrote {path}", flush=True)
 
 
@@ -420,32 +505,48 @@ def evaluate_all():
     log_dir.mkdir(exist_ok=True)
     work_dir = Path(tempfile.mkdtemp(prefix="eval_"))
     path = OUT / "results.json"
-    summary = {"timeout_s": TIMEOUT_S, "atol": ATOL, "rtol": RTOL, "eps": EPS,
+    summary = {"compile_timeout_s": COMPILE_TIMEOUT_S, "eval_timeout_s": EVAL_TIMEOUT_S,
+               "atol": ATOL, "rtol": RTOL, "eps": EPS, "check_seeds": CHECK_SEEDS,
                "bench_calls": BENCH_CALLS, "bench_repeats": BENCH_REPEATS,
-               "sizes": [{"tokens": t, "hidden": h, "set": s} for t, h, s in all_sizes()],
+               "min_seed_us": MIN_SEED_US, "better_rule": {
+                   "min_geomean": BETTER_MIN, "margin_over_control": BETTER_MARGIN},
+               "control_index": CONTROL_INDEX,
+               "timed_sizes": [{"tokens": t, "hidden": h, "set": s} for t, h, s in TIMED],
+               "check_only_sizes": [{"tokens": t, "hidden": h, "set": s}
+                                    for t, h, s in CHECK_ONLY],
                "candidates": []}
-    print(f"{len(candidates)} candidates; candidate 0 is the seed", flush=True)
+    print(f"{len(candidates)} candidates; 0 is the seed, {CONTROL_INDEX} the control copy",
+          flush=True)
+    seed_dir = None
     for i, candidate in enumerate(candidates):
         print(f"\n=== candidate {i} ({candidate['name']})", flush=True)
-        r = evaluate_one(i, candidate, log_dir, work_dir)
+        r = evaluate_one(i, candidate, log_dir, work_dir, seed_dir)
+        if i == SEED_INDEX and r["status"] == "ok":
+            seed_dir = work_dir / f"build_{i}"
         if r["status"] in ("timeout", "crash"):
-            r["gpu_ok_after"] = gpu_probe(log_dir, i)
-        print(f"=== candidate {i}: {r['status']} after {r['seconds']} s", flush=True)
+            r["gpu_ok_after"] = run_child(["--probe"], log_dir / f"probe_after_{i}.log",
+                                          PROBE_TIMEOUT_S)[0] == 0
+            print(f"GPU usable afterwards: {r['gpu_ok_after']}", flush=True)
+        print(f"=== candidate {i}: {r['status']} after {r['seconds']} s "
+              f"(compile {r['compile_s']} s)", flush=True)
         if r["status"] != "ok" and r.get("error"):
             print(tail(r["error"], lines=10, chars=1500), flush=True)
         for key in ("gpu", "torch", "cuda"):
             if key in r and key not in summary:
                 summary[key] = r[key]
         summary["candidates"].append(r)
-        add_speedups(summary["candidates"])
+        summary.update(score(summary["candidates"]))
         write_json(path, summary)
-    report(summary["candidates"], path)
+    report(summary, path)
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["--child"]:
-        child(int(sys.argv[2]), Path(sys.argv[3]))
-    elif sys.argv[1:] == ["--probe"]:
+    mode = sys.argv[1] if len(sys.argv) > 1 else ""
+    if mode == "--compile":
+        child_compile(int(sys.argv[2]), sys.argv[3], Path(sys.argv[4]))
+    elif mode == "--eval":
+        child_eval(int(sys.argv[2]), sys.argv[3], sys.argv[4], Path(sys.argv[5]))
+    elif mode == "--probe":
         probe()
     else:
         evaluate_all()

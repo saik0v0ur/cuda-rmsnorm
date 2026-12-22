@@ -1,0 +1,38 @@
+[{"stream_name":"stdout","time":0.854103722,"data":"4 candidates; candidate 0 is the seed\n"}
+,{"stream_name":"stdout","time":0.854173992,"data":"\n"}
+,{"stream_name":"stdout","time":0.85418138,"data":"=== candidate 0 (seed)\n"}
+,{"stream_name":"stdout","time":75.912375427,"data":"=== candidate 0: ok after 75.1 s\n"}
+,{"stream_name":"stdout","time":75.912874513,"data":"\n"}
+,{"stream_name":"stdout","time":75.912904601,"data":"=== candidate 1 (seed_copy)\n"}
+,{"stream_name":"stdout","time":140.937812269,"data":"=== candidate 1: ok after 65.0 s\n"}
+,{"stream_name":"stdout","time":140.938398068,"data":"\n"}
+,{"stream_name":"stdout","time":140.938418958,"data":"=== candidate 2 (wrong_formula)\n"}
+,{"stream_name":"stdout","time":202.628016939,"data":"=== candidate 2: wrong_output after 61.7 s\n"}
+,{"stream_name":"stdout","time":202.62806687,"data":"1024x896 (tuning): 909231 of 917504 values outside atol 0.01 + rtol 0.002\n"}
+,{"stream_name":"stdout","time":202.62807302,"data":"1x4096 (tuning): 4062 of 4096 values outside atol 0.01 + rtol 0.002\n"}
+,{"stream_name":"stdout","time":202.628076647,"data":"64x4096 (tuning): 259837 of 262144 values outside atol 0.01 + rtol 0.002\n"}
+,{"stream_name":"stdout","time":202.62807955,"data":"1024x4096 (tuning): 4156637 of 4194304 values outside atol 0.01 + rtol 0.002\n"}
+,{"stream_name":"stdout","time":202.628082785,"data":"1x2048 (heldout): 2031 of 2048 values outside atol 0.01 + rtol 0.002\n"}
+,{"stream_name":"stdout","time":202.628085698,"data":"64x2048 (heldout): 129935 of 131072 values outside atol 0.01 + rtol 0.002\n"}
+,{"stream_name":"stdout","time":202.628088682,"data":"1024x2048 (heldout): 2078052 of 2097152 values outside atol 0.01 + rtol 0.002\n"}
+,{"stream_name":"stdout","time":202.628091668,"data":"1x900 (heldout): 888 of 900 values outside atol 0.01 + rtol 0.002\n"}
+,{"stream_name":"stdout","time":202.628094596,"data":"64x900 (heldout): 57041 of 57600 values outside atol 0.01 + rtol 0.002\n"}
+,{"stream_name":"stdout","time":202.62809962,"data":"1024x900 (heldout): 913263 of 921600 values outside atol 0.01 + rtol 0.002\n"}
+,{"stream_name":"stdout","time":202.628657205,"data":"\n"}
+,{"stream_name":"stdout","time":202.628671874,"data":"=== candidate 3 (infinite_loop)\n"}
+,{"stream_name":"stdout","time":263.613426845,"data":"=== candidate 3: ok after 61.0 s\n"}
+,{"stream_name":"stdout","time":263.614215648,"data":"\n"}
+,{"stream_name":"stdout","time":263.614234358,"data":" # name                     status           time  geomean vs 0 (tuning / held-out)\n"}
+,{"stream_name":"stdout","time":263.61424298,"data":" 0 seed                     ok              75.1s  1.000x / 1.000x\n"}
+,{"stream_name":"stdout","time":263.614246127,"data":" 1 seed_copy                ok              65.0s  1.034x / 1.023x\n"}
+,{"stream_name":"stdout","time":263.614249702,"data":" 2 wrong_formula            wrong_output    61.7s  - / -\n"}
+,{"stream_name":"stdout","time":263.614267444,"data":" 3 infinite_loop            ok              61.0s  1.047x / 1.022x\n"}
+,{"stream_name":"stdout","time":263.614272948,"data":"\n"}
+,{"stream_name":"stdout","time":263.614278212,"data":"wrote /kaggle/working/results.json\n"}
+,{"stream_name":"stderr","time":265.674815532,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":265.674851326,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":265.906224747,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":265.90625223,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":266.693919806,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":267.701204376,"data":"[NbConvertApp] Writing 420365 bytes to __results__.html\n"}
+]
