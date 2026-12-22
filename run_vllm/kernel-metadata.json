@@ -1,7 +1,7 @@
 {
   "id": "supersmartforce/cuda-rmsnorm-vllm",
   "title": "cuda-rmsnorm-vllm",
-  "code_file": "vllm_check.py",
+  "code_file": "baseline.py",
   "language": "python",
   "kernel_type": "script",
   "is_private": true,
