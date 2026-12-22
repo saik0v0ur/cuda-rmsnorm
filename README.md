@@ -103,7 +103,7 @@ I'm planning to swap my RMSNorm into vLLM (Qwen2.5-0.5B, float16, on the Kaggle 
 
 **Why it could be slower.** I guessed vLLM's own RMSNorm also does the residual add in the same kernel, so a version that doesn't would need an extra pass over memory. Wrapping my kernel in Python adds a little overhead too.
 
-*Added after reading vLLM's source, still before any swap results:* the residual-add guess might not apply here. This run goes through vLLM's Transformers backend, which probably only calls the plain `rms_norm` op and never the fused add version. I haven't counted the calls yet, so for now this is a hypothesis. I'll count them in the swap run.
+*Added after reading vLLM's source, still before any swap results:* the residual-add guess might not apply here. This run goes through vLLM's Transformers backend, which probably only calls the plain `rms_norm` op and never the fused add version. I hadn't counted the calls yet when I wrote this, so it was a hypothesis. I counted them in the swap run and it turned out to be right (see the vLLM results below).
 
 **What counts as noise.** A change smaller than the spread across the 3 timed rounds doesn't count as a real difference.
 
@@ -119,6 +119,53 @@ Setup: Qwen/Qwen2.5-0.5B-Instruct in float16 on a Kaggle Tesla T4, vLLM 0.35.0, 
 | 2 | 1477.3 |
 | 3 | 1478.2 |
 
-The median is 1477.3 tokens/s. The three rounds differ by about 2 tokens/s (roughly 0.14%), so that's the noise floor for now. The generated text was identical across all three rounds, and I saved it to `results_vllm/outputs_baseline.json` so I can diff it against the swapped version later.
+The median is 1477.3 tokens/s. The three rounds differ by about 2 tokens/s (roughly 0.14%). That turned out to be too optimistic as a noise floor: in the swap run, the stock rounds alone ranged from 1456.6 to 1500.9 (about 3%). The generated text was identical across all three rounds, and I saved it to `results_vllm/outputs_baseline.json` so I can diff it against the swapped version later.
 
 One caveat: different Kaggle runs can land on different machines, so I'll compare stock and swapped inside the same run instead of against this number.
+
+## vLLM results
+
+I wrote a float16 version of v3 (8 halves per load, 128 threads per block, float32 sums) and checked it against vLLM's own tolerance (atol 1e-2, rtol 2e-3). It passed on every size I tried, including a plain fallback path for widths that aren't divisible by 8. Then I plugged it into vLLM 0.35's `rms_norm` op and ran Qwen2.5-0.5B on the T4. Everything below came from one Kaggle run, with stock and mine alternating inside it.
+
+**Which ops actually run.** I counted calls for 4 prompts x 128 tokens. `rms_norm` ran 6272 times and `fused_add_rms_norm` ran 0 times. 6272 is exactly 128 steps x 49 calls (2 per layer x 24 layers, plus the final norm). So my guess about the residual add being fused into the same kernel was wrong for this setup. The model goes through vLLM's Transformers backend, which does the residual add itself.
+
+**Microbenchmark at hidden = 896** (microseconds per call, median of 10 loops of 200 calls):
+
+| tokens | stock | mine |
+|---|---|---|
+| 1 | 17.5 | 11.3 |
+| 8 | 17.7 | 11.4 |
+| 64 | 18.1 | 11.9 |
+| 1024 | 18.4 | 16.5 |
+
+Mine is lower at every size. I don't know how much of that is the kernel and how much is call overhead. A T4 shouldn't need 11 microseconds to touch 896 numbers, so I think most of the gap at small sizes is launch and dispatch cost (my C++ wrapper against going through `torch.ops`). I can't separate them without a profiler, so that's a guess. The gap at 1024 tokens is more likely to be real, since the spread there is tiny.
+
+**End to end** (64 prompts x 128 new tokens, tokens/s):
+
+| round | mode | tokens/s |
+|---|---|---|
+| 1 | stock | 1500.9 |
+| 2 | mine | 1469.9 |
+| 3 | stock | 1456.6 |
+| 4 | mine | 1466.0 |
+| 5 | stock | 1456.6 |
+| 6 | mine | 1499.0 |
+| 7 | no swap at all | 1499.4 |
+
+The medians are 1456.6 for stock and 1469.9 for mine, a ratio of 1.009. The stock rounds alone spread by about 3%, so by my own noise rule this is no measurable difference. That matches what I predicted. It also matches a rough estimate: saving about 6 microseconds on 49 calls is about 0.3 ms per step, against roughly 43 ms per step, so under 1% at best.
+
+**The text isn't identical.** 51 of the 64 outputs match stock exactly. The other 13 diverge somewhere between token 3 and token 107. Stock matched my saved baseline on all 64, so the baseline is deterministic and the difference comes from my kernel. My kernel differs from stock by up to 3.9e-3 (one fp16 rounding step) on single calls, which is inside vLLM's tolerance. With greedy decoding, one tiny difference can flip a close call between two tokens and change everything after it. I think that's what happened, but I haven't checked it, so I can't say every divergence is that. I also suspect my rounding order differs from vLLM's C++ kernel, which is another thing I haven't tested.
+
+**What I can and can't say.** I got my own kernel running inside vLLM, it passes vLLM's tolerance, and its per-call time in a microbenchmark is lower. I can't say it makes vLLM faster, because end to end it's within noise. I also can't say it's a drop-in replacement, since 13 of 64 outputs changed. I haven't profiled any of this with Nsight Compute, because Kaggle doesn't allow it.
+
+**Still to do.** Compare my output against vLLM's `native` implementation to test the rounding idea, and use `torch.profiler` to split kernel time from call overhead.
+
+## How I used AI
+
+I used Claude Code to write most of the code in this repo, and Claude in chat to plan the project and check my thinking as I went. I'd rather say that plainly, and here's what I did myself:
+
+- I wrote my predictions before each run (v2, v3 and vLLM) and committed them before I saw any results. Some were wrong, and the wrong ones are still in here.
+- I went through v1 and v2 line by line and explained the block reduction and why it needs `__syncthreads()` between rounds, in my own words.
+- I set up the Kaggle pipeline, ran everything myself, and checked every kernel against a CPU reference before trusting any timing.
+- When the results contradicted the bandwidth estimate I'd been given, I wrote that up in "Where my math was off" instead of quietly dropping it.
+
