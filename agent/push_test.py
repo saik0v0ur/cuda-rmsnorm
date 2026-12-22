@@ -59,7 +59,7 @@ sys.dont_write_bytecode = True  # keep agent/__pycache__ out of the repo
 sys.path.insert(0, str(AGENT))
 import evaluate_template  # noqa: E402
 
-HANG = '  if (hidden > 0) { for (;;) { asm volatile("nop;"); } }\n'
+HANG = '  if (hidden > 0) { for (;;) { __nanosleep(1000); } }\n'
 
 
 def replace_all(text, old, new, expected):
@@ -74,7 +74,7 @@ def replace_all(text, old, new, expected):
 def test_candidates(seed):
     # Both kernels (vec8 and scalar) get each change, so every size is affected.
     # The kernel signatures both end in this line; the loop goes first in the body.
-    # asm volatile is a side effect, so the compiler must keep the loop.
+    # __nanosleep is a side effect, so the compiler must keep the loop (sm_70+; T4 is sm_75).
     hang = replace_all(seed, "int hidden, float eps) {\n", "int hidden, float eps) {\n" + HANG, 2)
     wrong = replace_all(seed, "block_sum(sum) / hidden + eps", "block_sum(sum) + eps", 2)
     return [{"name": "infinite_loop", "source": hang},

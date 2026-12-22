@@ -72,6 +72,11 @@ EPS = 1e-6  # Qwen2.5's rms_norm_eps
 ATOL, RTOL = 1e-2, 2e-3
 BENCH_CALLS, BENCH_REPEATS = 200, 10  # BENCH_REPEATS blocks of each kernel per size
 ERROR_LINES, ERROR_CHARS = 40, 4000
+COMPILE_TAIL_LINES, COMPILE_ERROR_CHARS = 10, 1500
+# Long build command lines left out of compile errors. Ninja numbers every
+# step ([1/3], [2/3], ...), and each of those lines is a full command too.
+COMMAND_PREFIXES = ("/usr/local/cuda/bin/nvcc", "c++ -MMD")
+NINJA_STEP = re.compile(r"^\[\d+/\d+\]")
 DECLARATION = "torch::Tensor rmsnorm_fp16(torch::Tensor x, torch::Tensor weight, double eps);"
 
 # Credential shapes fill() refuses to embed: a Kaggle key (32 hex digits),
@@ -134,6 +139,22 @@ def size_key(tokens, hidden):
     return f"{tokens}x{hidden}"
 
 
+def compile_error_text(output):
+    """The compiler output cut down for the agent: every line containing
+    "error" (nvcc, ptxas or c++), de-duplicated, then the last
+    COMPILE_TAIL_LINES lines, without the long build command lines, at most
+    COMPILE_ERROR_CHARS characters."""
+    # load_inline puts its message and ninja's first step on one line:
+    # "Error building extension 'x': [1/3] c++ -MMD ...". Split them.
+    output = re.sub(r"(Error building extension '[^']*':) *", "\\1\n", str(output))
+    lines = [line.rstrip() for line in output.splitlines()]
+    lines = [line for line in lines if line.strip() and not NINJA_STEP.match(line.lstrip())
+             and not line.lstrip().startswith(COMMAND_PREFIXES)]
+    errors = list(dict.fromkeys(line for line in lines if "error" in line.lower()))
+    text = "\n".join(errors + ["--- last lines of output ---"] + lines[-COMPILE_TAIL_LINES:])
+    return text if len(text) <= COMPILE_ERROR_CHARS else text[:COMPILE_ERROR_CHARS - 3] + "..."
+
+
 def write_json(path, data):
     """Write atomically, so a reader never sees half a file."""
     tmp = Path(str(path) + ".tmp")
@@ -190,7 +211,8 @@ def child_compile(index, build_dir, result_path):
         load_ext(index, build_dir)
         result["status"] = "compiled"
     except Exception as exc:
-        result.update(status="compile_error", error=tail(str(exc) or traceback.format_exc()))
+        result.update(status="compile_error",
+                      error=compile_error_text(str(exc) or traceback.format_exc()))
     result["compile_s"] = round(time.perf_counter() - start, 1)
     write_json(result_path, result)
 
