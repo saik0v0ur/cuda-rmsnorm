@@ -1,0 +1,4 @@
+.DS_Store
+# raw dumps of vLLM's source (third-party, 500 KB, regenerable by baseline.py)
+results_vllm/rmsnorm_source.txt
+results_vllm/key_files.txt

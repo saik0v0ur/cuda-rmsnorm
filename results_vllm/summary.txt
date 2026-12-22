@@ -1,0 +1,8 @@
+model: Qwen/Qwen2.5-0.5B-Instruct (float16, enforce_eager=True, VLLM_ENABLE_V1_MULTIPROCESSING=0)
+vllm 0.35.0, torch 2.14.0+cu130, Tesla T4
+workload: 64 prompts x 128 new tokens, temperature 0, ignore_eos, one warm-up generation before timing
+round 1: 1476.1 tokens/s
+round 2: 1477.3 tokens/s
+round 3: 1478.2 tokens/s
+median: 1477.3 tokens/s
+text identical across timed rounds: yes

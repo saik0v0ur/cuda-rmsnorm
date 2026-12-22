@@ -95,3 +95,30 @@ The times for 1 and 64 rows are so small (under 15 µs) that I wouldn't read muc
 My v3 prediction used the idea that v2 was already at 74% of the memory bandwidth. That number probably isn't right. It counted `x` as being read from GPU memory twice, but the second read is likely coming from cache. If I count it the old way, v3 at 1024 × 512 would be going faster than the T4's peak of 320 GB/s, which can't be real memory traffic.
 
 Counting one read and one write, the biggest size is closer to 50% of peak. I don't know yet what's holding it back, and I'd need a profiler like Nsight Compute to check.
+## vLLM predictions
+
+I'm planning to swap my RMSNorm into vLLM (Qwen2.5-0.5B, float16, on the Kaggle T4) and compare tokens per second with and without it. This is what I think will happen, written before I run any of it.
+
+**What I expect.** Almost no change. It'll probably be within run-to-run noise, and it could even be slightly slower. RMSNorm is a tiny share of the time per token, so even an infinitely fast kernel can't move the total much (Amdahl's law).
+
+**Why it could be slower.** I guessed vLLM's own RMSNorm also does the residual add in the same kernel, so a version that doesn't would need an extra pass over memory. Wrapping my kernel in Python adds a little overhead too.
+
+*Added after reading vLLM's source, still before any swap results:* the residual-add guess might not apply here. This run goes through vLLM's Transformers backend, which probably only calls the plain `rms_norm` op and never the fused add version. I haven't counted the calls yet, so for now this is a hypothesis. I'll count them in the swap run.
+
+**What counts as noise.** A change smaller than the spread across the 3 timed rounds doesn't count as a real difference.
+
+**Second test.** Since the full model will probably hide any difference, I'll also time vLLM's RMSNorm against mine on its own at hidden = 896 (this model's width) in float16.
+
+## vLLM baseline (stock kernel, before any swap)
+
+Setup: Qwen/Qwen2.5-0.5B-Instruct in float16 on a Kaggle Tesla T4, vLLM 0.35.0, torch 2.14.0+cu130, `enforce_eager=True`. The workload is 64 prompts with 128 new tokens each, temperature 0, one warm-up generation before timing.
+
+| round | tokens/s |
+|---|---|
+| 1 | 1476.1 |
+| 2 | 1477.3 |
+| 3 | 1478.2 |
+
+The median is 1477.3 tokens/s. The three rounds differ by about 2 tokens/s (roughly 0.14%), so that's the noise floor for now. The generated text was identical across all three rounds, and I saved it to `results_vllm/outputs_baseline.json` so I can diff it against the swapped version later.
+
+One caveat: different Kaggle runs can land on different machines, so I'll compare stock and swapped inside the same run instead of against this number.
