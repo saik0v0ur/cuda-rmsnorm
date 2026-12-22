@@ -1,0 +1,831 @@
+[{"stream_name":"stdout","time":1.455063917,"data":"\n"}
+,{"stream_name":"stdout","time":1.455132114,"data":"=== install: /usr/bin/python3 -m pip install vllm\n"}
+,{"stream_name":"stdout","time":2.8109935459999997,"data":"Collecting vllm\n"}
+,{"stream_name":"stdout","time":2.928780813,"data":"  Downloading vllm-0.35.0-cp38-abi3-manylinux_2_28_x86_64.whl.metadata (11 kB)\n"}
+,{"stream_name":"stdout","time":2.9572523779999997,"data":"Requirement already satisfied: regex in /usr/local/lib/python3.13/dist-packages (from vllm) (2025.11.3)\n"}
+,{"stream_name":"stdout","time":2.95805699,"data":"Requirement already satisfied: cachetools in /usr/local/lib/python3.13/dist-packages (from vllm) (6.2.6)\n"}
+,{"stream_name":"stdout","time":2.9587864809999997,"data":"Requirement already satisfied: psutil in /usr/local/lib/python3.13/dist-packages (from vllm) (5.9.5)\n"}
+,{"stream_name":"stdout","time":2.959498209,"data":"Requirement already satisfied: sentencepiece in /usr/local/lib/python3.13/dist-packages (from vllm) (0.2.2)\n"}
+,{"stream_name":"stdout","time":2.960246435,"data":"Requirement already satisfied: numpy in /usr/local/lib/python3.13/dist-packages (from vllm) (2.1.3)\n"}
+,{"stream_name":"stdout","time":2.961037687,"data":"Requirement already satisfied: requests\u003e=2.33.0 in /usr/local/lib/python3.13/dist-packages (from vllm) (2.34.2)\n"}
+,{"stream_name":"stdout","time":2.961737975,"data":"Requirement already satisfied: certifi\u003e=2026.10.19 in /usr/local/lib/python3.13/dist-packages (from vllm) (2026.10.23)\n"}
+,{"stream_name":"stdout","time":2.9623461620000002,"data":"Requirement already satisfied: tqdm in /usr/local/lib/python3.13/dist-packages (from vllm) (4.67.3)\n"}
+,{"stream_name":"stdout","time":2.96302561,"data":"Requirement already satisfied: blake3 in /usr/local/lib/python3.13/dist-packages (from vllm) (1.0.11)\n"}
+,{"stream_name":"stdout","time":2.9636778599999998,"data":"Requirement already satisfied: py-cpuinfo in /usr/local/lib/python3.13/dist-packages (from vllm) (9.0.0)\n"}
+,{"stream_name":"stdout","time":2.964410545,"data":"Requirement already satisfied: transformers\u003c5.26.0,\u003e=5.16.1 in /usr/local/lib/python3.13/dist-packages (from vllm) (5.20.2)\n"}
+,{"stream_name":"stdout","time":3.08332327,"data":"Collecting huggingface_hub\u003e=2.0.0 (from vllm)\n"}
+,{"stream_name":"stdout","time":3.098136758,"data":"  Downloading huggingface_hub-2.8.0-py3-none-any.whl.metadata (16 kB)\n"}
+,{"stream_name":"stdout","time":3.1318902570000002,"data":"Requirement already satisfied: tokenizers\u003e=0.23.3 in /usr/local/lib/python3.13/dist-packages (from vllm) (0.23.3)\n"}
+,{"stream_name":"stdout","time":3.132567449,"data":"Requirement already satisfied: safetensors\u003e=0.6.2 in /usr/local/lib/python3.13/dist-packages (from vllm) (0.8.0)\n"}
+,{"stream_name":"stdout","time":3.133769497,"data":"Requirement already satisfied: protobuf!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*,\u003e=5.29.6 in /usr/local/lib/python3.13/dist-packages (from vllm) (7.36.2)\n"}
+,{"stream_name":"stdout","time":3.247185616,"data":"Collecting fastapi\u003c0.137.0,\u003e=0.133.0 (from fastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":3.261473241,"data":"  Downloading fastapi-0.136.3-py3-none-any.whl.metadata (27 kB)\n"}
+,{"stream_name":"stdout","time":3.289366698,"data":"Requirement already satisfied: starlette\u003e=1.0.1 in /usr/local/lib/python3.13/dist-packages (from vllm) (1.9.0)\n"}
+,{"stream_name":"stdout","time":3.29014892,"data":"Requirement already satisfied: aiohttp\u003e=3.14.4 in /usr/local/lib/python3.13/dist-packages (from vllm) (3.14.5)\n"}
+,{"stream_name":"stdout","time":3.290861379,"data":"Requirement already satisfied: multidict\u003e=6.9.1 in /usr/local/lib/python3.13/dist-packages (from vllm) (7.2.0)\n"}
+,{"stream_name":"stdout","time":3.291548185,"data":"Requirement already satisfied: openai\u003e=2.25.0 in /usr/local/lib/python3.13/dist-packages (from vllm) (2.54.0)\n"}
+,{"stream_name":"stdout","time":3.2922565329999998,"data":"Requirement already satisfied: pydantic\u003e=2.12.0 in /usr/local/lib/python3.13/dist-packages (from vllm) (2.14.1)\n"}
+,{"stream_name":"stdout","time":3.293057361,"data":"Requirement already satisfied: orjson\u003e=3.11.6 in /usr/local/lib/python3.13/dist-packages (from vllm) (3.13.0)\n"}
+,{"stream_name":"stdout","time":3.293623129,"data":"Requirement already satisfied: prometheus_client\u003e=0.18.0 in /usr/local/lib/python3.13/dist-packages (from vllm) (0.26.0)\n"}
+,{"stream_name":"stdout","time":3.294294025,"data":"Requirement already satisfied: pillow\u003e=13.0.0 in /usr/local/lib/python3.13/dist-packages (from vllm) (13.0.0)\n"}
+,{"stream_name":"stdout","time":3.333840553,"data":"Collecting prometheus-fastapi-instrumentator\u003e=8.0.0 (from vllm)\n"}
+,{"stream_name":"stdout","time":3.348115072,"data":"  Downloading prometheus_fastapi_instrumentator-8.1.1-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":3.36273583,"data":"Requirement already satisfied: tiktoken\u003e=0.6.0 in /usr/local/lib/python3.13/dist-packages (from vllm) (0.14.0)\n"}
+,{"stream_name":"stdout","time":3.483519664,"data":"Collecting llguidance\u003c1.8.0,\u003e=1.7.0 (from vllm)\n"}
+,{"stream_name":"stdout","time":3.4994085999999998,"data":"  Downloading llguidance-1.7.6-cp39-abi3-manylinux_2_31_x86_64.whl.metadata (10 kB)\n"}
+,{"stream_name":"stdout","time":3.590928451,"data":"Collecting outlines_core==0.2.14 (from vllm)\n"}
+,{"stream_name":"stdout","time":3.606463775,"data":"  Downloading outlines_core-0.2.14-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.6 kB)\n"}
+,{"stream_name":"stdout","time":3.659097138,"data":"Collecting lark==1.2.2 (from vllm)\n"}
+,{"stream_name":"stdout","time":3.67321106,"data":"  Downloading lark-1.2.2-py3-none-any.whl.metadata (1.8 kB)\n"}
+,{"stream_name":"stdout","time":3.827010508,"data":"Collecting xgrammar==0.2.9 (from vllm)\n"}
+,{"stream_name":"stdout","time":3.84330962,"data":"  Downloading xgrammar-0.2.9-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)\n"}
+,{"stream_name":"stdout","time":3.86117501,"data":"Requirement already satisfied: typing_extensions\u003e=4.10 in /usr/local/lib/python3.13/dist-packages (from vllm) (4.16.0)\n"}
+,{"stream_name":"stdout","time":3.8619463339999998,"data":"Requirement already satisfied: filelock\u003e=4.2.4 in /usr/local/lib/python3.13/dist-packages (from vllm) (4.2.4)\n"}
+,{"stream_name":"stdout","time":3.892110254,"data":"Collecting partial-json-parser (from vllm)\n"}
+,{"stream_name":"stdout","time":3.906223557,"data":"  Downloading partial_json_parser-0.2.1.1.post7-py3-none-any.whl.metadata (6.1 kB)\n"}
+,{"stream_name":"stdout","time":3.926403307,"data":"Requirement already satisfied: jsonschema\u003e=4.23.0 in /usr/local/lib/python3.13/dist-packages (from vllm) (4.26.0)\n"}
+,{"stream_name":"stdout","time":3.927056878,"data":"Requirement already satisfied: pyzmq\u003e=25.0.0 in /usr/local/lib/python3.13/dist-packages (from vllm) (27.0.2)\n"}
+,{"stream_name":"stdout","time":4.06924253,"data":"Collecting msgspec (from vllm)\n"}
+,{"stream_name":"stdout","time":4.08587928,"data":"  Downloading msgspec-0.23.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)\n"}
+,{"stream_name":"stdout","time":4.145225271,"data":"Collecting mistral_common\u003e=1.13.0 (from mistral_common[image]\u003e=1.13.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":4.160129922,"data":"  Downloading mistral_common-1.13.1-py3-none-any.whl.metadata (5.9 kB)\n"}
+,{"stream_name":"stdout","time":4.184891896,"data":"Requirement already satisfied: opencv-python-headless\u003e=4.13.0 in /usr/local/lib/python3.13/dist-packages (from vllm) (4.14.0.94)\n"}
+,{"stream_name":"stdout","time":4.185614898,"data":"Requirement already satisfied: pyyaml in /usr/local/lib/python3.13/dist-packages (from vllm) (6.0.3)\n"}
+,{"stream_name":"stdout","time":4.186535667,"data":"Requirement already satisfied: six\u003e=1.16.0 in /usr/local/lib/python3.13/dist-packages (from vllm) (1.17.0)\n"}
+,{"stream_name":"stdout","time":4.360650819,"data":"Collecting setuptools\u003c81.0.0,\u003e=78.1.1 (from vllm)\n"}
+,{"stream_name":"stdout","time":4.374927478,"data":"  Downloading setuptools-80.10.2-py3-none-any.whl.metadata (6.6 kB)\n"}
+,{"stream_name":"stdout","time":4.393027292,"data":"Requirement already satisfied: einops in /usr/local/lib/python3.13/dist-packages (from vllm) (0.8.2)\n"}
+,{"stream_name":"stdout","time":4.476876921,"data":"Collecting compressed-tensors==0.20.1 (from vllm)\n"}
+,{"stream_name":"stdout","time":4.493763212,"data":"  Downloading compressed_tensors-0.20.1-py3-none-any.whl.metadata (10.0 kB)\n"}
+,{"stream_name":"stdout","time":4.543382244,"data":"Collecting depyf==0.20.0 (from vllm)\n"}
+,{"stream_name":"stdout","time":4.562744264,"data":"  Downloading depyf-0.20.0-py3-none-any.whl.metadata (7.3 kB)\n"}
+,{"stream_name":"stdout","time":4.57960264,"data":"Requirement already satisfied: cloudpickle in /usr/local/lib/python3.13/dist-packages (from vllm) (3.1.2)\n"}
+,{"stream_name":"stdout","time":4.580340175,"data":"Requirement already satisfied: watchfiles in /usr/local/lib/python3.13/dist-packages (from vllm) (1.3.0)\n"}
+,{"stream_name":"stdout","time":4.581074953,"data":"Requirement already satisfied: python-json-logger in /usr/local/lib/python3.13/dist-packages (from vllm) (4.2.0)\n"}
+,{"stream_name":"stdout","time":4.581753926,"data":"Requirement already satisfied: ninja in /usr/local/lib/python3.13/dist-packages (from vllm) (1.13.2)\n"}
+,{"stream_name":"stdout","time":4.897879107,"data":"Collecting pybase64 (from vllm)\n"}
+,{"stream_name":"stdout","time":4.913247895,"data":"  Downloading pybase64-1.5.4-cp313-cp313-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl.metadata (12 kB)\n"}
+,{"stream_name":"stdout","time":5.112148937,"data":"Collecting cbor2 (from vllm)\n"}
+,{"stream_name":"stdout","time":5.126505408,"data":"  Downloading cbor2-6.3.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (6.5 kB)\n"}
+,{"stream_name":"stdout","time":5.324743959,"data":"Collecting ijson (from vllm)\n"}
+,{"stream_name":"stdout","time":5.339299238,"data":"  Downloading ijson-3.6.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (23 kB)\n"}
+,{"stream_name":"stdout","time":5.466957439,"data":"Collecting setproctitle (from vllm)\n"}
+,{"stream_name":"stdout","time":5.483007439,"data":"  Downloading setproctitle-1.3.8-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (10 kB)\n"}
+,{"stream_name":"stdout","time":5.534893231,"data":"Collecting oss-harmony\u003e=0.0.11 (from vllm)\n"}
+,{"stream_name":"stdout","time":5.55040928,"data":"  Downloading oss_harmony-0.0.12-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.4 kB)\n"}
+,{"stream_name":"stdout","time":5.654412421,"data":"Collecting anthropic\u003e=0.71.0 (from vllm)\n"}
+,{"stream_name":"stdout","time":5.668230767,"data":"  Downloading anthropic-2.24.0-py3-none-any.whl.metadata (3.7 kB)\n"}
+,{"stream_name":"stdout","time":5.718903114,"data":"Collecting model-hosting-container-standards\u003c1.0.0,\u003e=0.1.14 (from vllm)\n"}
+,{"stream_name":"stdout","time":5.738017427,"data":"  Downloading model_hosting_container_standards-0.1.17-py3-none-any.whl.metadata (24 kB)\n"}
+,{"stream_name":"stdout","time":5.798067718,"data":"Collecting mcp\u003c3.0.0,\u003e=2.2.0 (from vllm)\n"}
+,{"stream_name":"stdout","time":5.811937907,"data":"  Downloading mcp-2.4.0-py3-none-any.whl.metadata (6.9 kB)\n"}
+,{"stream_name":"stdout","time":5.876958716,"data":"Collecting opentelemetry-sdk\u003e=1.45.1 (from vllm)\n"}
+,{"stream_name":"stdout","time":5.891201542,"data":"  Downloading opentelemetry_sdk-1.46.2-py3-none-any.whl.metadata (1.7 kB)\n"}
+,{"stream_name":"stdout","time":5.945541533,"data":"Collecting opentelemetry-api\u003e=1.45.1 (from vllm)\n"}
+,{"stream_name":"stdout","time":5.959780688,"data":"  Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)\n"}
+,{"stream_name":"stdout","time":6.012241426,"data":"Collecting opentelemetry-exporter-otlp\u003e=1.45.1 (from vllm)\n"}
+,{"stream_name":"stdout","time":6.02641427,"data":"  Downloading opentelemetry_exporter_otlp-1.46.2-py3-none-any.whl.metadata (2.4 kB)\n"}
+,{"stream_name":"stdout","time":6.079963561,"data":"Collecting opentelemetry-semantic-conventions-ai\u003e=0.4.1 (from vllm)\n"}
+,{"stream_name":"stdout","time":6.095843813,"data":"  Downloading opentelemetry_semantic_conventions_ai-0.5.1-py3-none-any.whl.metadata (997 bytes)\n"}
+,{"stream_name":"stdout","time":6.3357764979999995,"data":"Collecting numba==0.65.0 (from vllm)\n"}
+,{"stream_name":"stdout","time":6.3603959660000005,"data":"  Downloading numba-0.65.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.9 kB)\n"}
+,{"stream_name":"stdout","time":6.5008160759999996,"data":"Collecting torch==2.14.0 (from vllm)\n"}
+,{"stream_name":"stdout","time":6.516708665,"data":"  Downloading torch-2.14.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (37 kB)\n"}
+,{"stream_name":"stdout","time":6.641440234,"data":"Collecting torchaudio==2.11.1 (from vllm)\n"}
+,{"stream_name":"stdout","time":6.655754997,"data":"  Downloading torchaudio-2.11.1-py3-none-manylinux_2_28_x86_64.whl.metadata (7.5 kB)\n"}
+,{"stream_name":"stdout","time":6.792341942,"data":"Collecting torchvision==0.29.2 (from vllm)\n"}
+,{"stream_name":"stdout","time":6.808036159,"data":"  Downloading torchvision-0.29.2-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)\n"}
+,{"stream_name":"stdout","time":6.891123548,"data":"Collecting torchcodec\u003e=0.16 (from vllm)\n"}
+,{"stream_name":"stdout","time":6.905345979,"data":"  Downloading torchcodec-1.0.0-py3-none-manylinux_2_27_x86_64.whl.metadata (10 kB)\n"}
+,{"stream_name":"stdout","time":6.969179367,"data":"Collecting PyNvVideoCodec\u003e=2.2.4 (from vllm)\n"}
+,{"stream_name":"stdout","time":6.985790894,"data":"  Downloading pynvvideocodec-3.0.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (10 kB)\n"}
+,{"stream_name":"stdout","time":7.053826403,"data":"Collecting flashinfer-python==0.7.6.post1 (from vllm)\n"}
+,{"stream_name":"stdout","time":7.070453739,"data":"  Downloading flashinfer_python-0.7.6.post1-py3-none-any.whl.metadata (14 kB)\n"}
+,{"stream_name":"stdout","time":7.228771585,"data":"Collecting apache-tvm-ffi==0.1.11 (from vllm)\n"}
+,{"stream_name":"stdout","time":7.265429397,"data":"  Downloading apache_tvm_ffi-0.1.11-cp312-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)\n"}
+,{"stream_name":"stdout","time":7.325119585,"data":"Collecting tilelang==0.1.12 (from vllm)\n"}
+,{"stream_name":"stdout","time":7.341131357,"data":"  Downloading tilelang-0.1.12-cp38-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":7.492890006,"data":"Collecting nvidia-cudnn-frontend\u003e=1.33.0 (from vllm)\n"}
+,{"stream_name":"stdout","time":7.508349899,"data":"  Downloading nvidia_cudnn_frontend-1.35.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (20 kB)\n"}
+,{"stream_name":"stdout","time":7.584746891,"data":"Collecting nvtx==0.2.15 (from vllm)\n"}
+,{"stream_name":"stdout","time":7.601351683,"data":"  Downloading nvtx-0.2.15-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.8 kB)\n"}
+,{"stream_name":"stdout","time":7.662770662,"data":"Collecting fastsafetensors\u003e=0.3.3 (from vllm)\n"}
+,{"stream_name":"stdout","time":7.679262688,"data":"  Downloading fastsafetensors-0.5.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (4.3 kB)\n"}
+,{"stream_name":"stdout","time":7.728393756,"data":"Collecting instanttensor\u003e=0.2.2 (from vllm)\n"}
+,{"stream_name":"stdout","time":7.743201014,"data":"  Downloading instanttensor-0.2.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (27 kB)\n"}
+,{"stream_name":"stdout","time":7.799732563,"data":"Collecting nvidia-cutlass-dsl==4.8.0 (from nvidia-cutlass-dsl[cu13]==4.8.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":7.814749336,"data":"  Downloading nvidia_cutlass_dsl-4.8.0-py3-none-any.whl.metadata (3.0 kB)\n"}
+,{"stream_name":"stdout","time":7.866836398,"data":"Collecting quack-kernels==0.6.5 (from vllm)\n"}
+,{"stream_name":"stdout","time":7.881017808,"data":"  Downloading quack_kernels-0.6.5-py3-none-any.whl.metadata (834 bytes)\n"}
+,{"stream_name":"stdout","time":7.932658907,"data":"Collecting tokenspeed-mla==2.0.3 (from vllm)\n"}
+,{"stream_name":"stdout","time":7.9499562390000005,"data":"  Downloading tokenspeed_mla-2.0.3-py3-none-any.whl.metadata (21 kB)\n"}
+,{"stream_name":"stdout","time":8.00430898,"data":"Collecting humming-kernels==0.1.20 (from humming-kernels[cu13]==0.1.20-\u003evllm)\n"}
+,{"stream_name":"stdout","time":8.020572501,"data":"  Downloading humming_kernels-0.1.20-cp310-abi3-manylinux_2_28_x86_64.whl.metadata (8.0 kB)\n"}
+,{"stream_name":"stdout","time":8.08672291,"data":"Collecting loguru (from compressed-tensors==0.20.1-\u003evllm)\n"}
+,{"stream_name":"stdout","time":8.101394031,"data":"  Downloading loguru-0.8.0-py3-none-any.whl.metadata (23 kB)\n"}
+,{"stream_name":"stdout","time":8.161903429,"data":"Collecting astor (from depyf==0.20.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":8.178266402,"data":"  Downloading astor-0.8.1-py2.py3-none-any.whl.metadata (4.2 kB)\n"}
+,{"stream_name":"stdout","time":8.194324611,"data":"Requirement already satisfied: dill in /usr/local/lib/python3.13/dist-packages (from depyf==0.20.0-\u003evllm) (0.4.1)\n"}
+,{"stream_name":"stdout","time":8.196818427,"data":"Requirement already satisfied: click in /usr/local/lib/python3.13/dist-packages (from flashinfer-python==0.7.6.post1-\u003evllm) (8.5.0)\n"}
+,{"stream_name":"stdout","time":8.197490645,"data":"Requirement already satisfied: cuda-python\u003e=12.0 in /usr/local/lib/python3.13/dist-packages (from flashinfer-python==0.7.6.post1-\u003evllm) (13.0.3)\n"}
+,{"stream_name":"stdout","time":8.260741821,"data":"Collecting cuda-tile\u003e=1.4.0 (from flashinfer-python==0.7.6.post1-\u003evllm)\n"}
+,{"stream_name":"stdout","time":8.276456855,"data":"  Downloading cuda_tile-1.9.0-cp313-cp313-manylinux2014_x86_64.whl.metadata (7.3 kB)\n"}
+,{"stream_name":"stdout","time":8.328359308,"data":"Collecting nccl-extensions\u003e=0.1.0 (from flashinfer-python==0.7.6.post1-\u003evllm)\n"}
+,{"stream_name":"stdout","time":8.343199059,"data":"  Downloading nccl_extensions-0.3.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (8.0 kB)\n"}
+,{"stream_name":"stdout","time":8.407182496,"data":"Collecting nccl4py\u003e=0.4.1 (from flashinfer-python==0.7.6.post1-\u003evllm)\n"}
+,{"stream_name":"stdout","time":8.423284129,"data":"  Downloading nccl4py-0.7.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.2 kB)\n"}
+,{"stream_name":"stdout","time":8.437856284,"data":"Requirement already satisfied: nvidia-ml-py in /usr/local/lib/python3.13/dist-packages (from flashinfer-python==0.7.6.post1-\u003evllm) (13.615.71)\n"}
+,{"stream_name":"stdout","time":8.438481313,"data":"Requirement already satisfied: packaging\u003e=24.2 in /usr/local/lib/python3.13/dist-packages (from flashinfer-python==0.7.6.post1-\u003evllm) (26.3)\n"}
+,{"stream_name":"stdout","time":8.474304512,"data":"Collecting portalocker\u003e=4.4.2 (from portalocker[win32]\u003e=4.4.2-\u003eflashinfer-python==0.7.6.post1-\u003evllm)\n"}
+,{"stream_name":"stdout","time":8.489446911,"data":"  Downloading portalocker-4.5.0-py3-none-any.whl.metadata (10 kB)\n"}
+,{"stream_name":"stdout","time":8.504192122,"data":"Requirement already satisfied: tabulate in /usr/local/lib/python3.13/dist-packages (from flashinfer-python==0.7.6.post1-\u003evllm) (0.9.0)\n"}
+,{"stream_name":"stdout","time":8.507016919,"data":"Requirement already satisfied: triton in /usr/local/lib/python3.13/dist-packages (from humming-kernels==0.1.20-\u003ehumming-kernels[cu13]==0.1.20-\u003evllm) (3.6.0)\n"}
+,{"stream_name":"stdout","time":8.507872884,"data":"Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/dist-packages (from humming-kernels==0.1.20-\u003ehumming-kernels[cu13]==0.1.20-\u003evllm) (3.1.6)\n"}
+,{"stream_name":"stdout","time":8.508516411,"data":"Requirement already satisfied: cuda-bindings in /usr/local/lib/python3.13/dist-packages (from humming-kernels==0.1.20-\u003ehumming-kernels[cu13]==0.1.20-\u003evllm) (13.0.3)\n"}
+,{"stream_name":"stdout","time":8.512051939,"data":"Requirement already satisfied: cuda-toolkit\u003c14,\u003e=13 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cccl,cudart,nvcc,nvrtc]\u003c14,\u003e=13; sys_platform != \"win32\" and extra == \"cu13\"-\u003ehumming-kernels[cu13]==0.1.20-\u003evllm) (13.0.2)\n"}
+,{"stream_name":"stdout","time":8.651977036,"data":"Collecting llvmlite\u003c0.48,\u003e=0.47.0dev0 (from numba==0.65.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":8.668387145,"data":"  Downloading llvmlite-0.47.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.0 kB)\n"}
+,{"stream_name":"stdout","time":8.740817866,"data":"Collecting nvidia-cutlass-dsl-libs-base==4.8.0 (from nvidia-cutlass-dsl==4.8.0-\u003envidia-cutlass-dsl[cu13]==4.8.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":8.755929943,"data":"  Downloading nvidia_cutlass_dsl_libs_base-4.8.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (2.9 kB)\n"}
+,{"stream_name":"stdout","time":8.813974619,"data":"Collecting nvidia-cutlass-dsl-libs-cu12==4.8.0 (from nvidia-cutlass-dsl==4.8.0-\u003envidia-cutlass-dsl[cu13]==4.8.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":8.829424788,"data":"  Downloading nvidia_cutlass_dsl_libs_cu12-4.8.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (2.9 kB)\n"}
+,{"stream_name":"stdout","time":8.868521,"data":"Collecting nvidia-cutlass-dsl-libs-core==4.8.0 (from nvidia-cutlass-dsl-libs-base==4.8.0-\u003envidia-cutlass-dsl==4.8.0-\u003envidia-cutlass-dsl[cu13]==4.8.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":8.883740013,"data":"  Downloading nvidia_cutlass_dsl_libs_core-4.8.0-py3-none-any.whl.metadata (2.8 kB)\n"}
+,{"stream_name":"stdout","time":8.959609827,"data":"Collecting nvidia-cutlass-dsl-libs-cu13==4.8.0 (from nvidia-cutlass-dsl[cu13]==4.8.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":8.974591487,"data":"  Downloading nvidia_cutlass_dsl_libs_cu13-4.8.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (2.9 kB)\n"}
+,{"stream_name":"stdout","time":9.037259236,"data":"Collecting torch-c-dlpack-ext (from quack-kernels==0.6.5-\u003evllm)\n"}
+,{"stream_name":"stdout","time":9.052151237,"data":"  Downloading torch_c_dlpack_ext-0.1.5-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (14 kB)\n"}
+,{"stream_name":"stdout","time":9.07342204,"data":"Requirement already satisfied: ml-dtypes in /usr/local/lib/python3.13/dist-packages (from tilelang==0.1.12-\u003evllm) (0.6.0)\n"}
+,{"stream_name":"stdout","time":9.143212169,"data":"Collecting z3-solver\u003c4.15.5,\u003e=4.13.0 (from tilelang==0.1.12-\u003evllm)\n"}
+,{"stream_name":"stdout","time":9.157986983,"data":"  Downloading z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (602 bytes)\n"}
+,{"stream_name":"stdout","time":9.206512049,"data":"Collecting tokenspeed-triton\u003e=3.9.10.post20261008 (from tokenspeed-mla==2.0.3-\u003evllm)\n"}
+,{"stream_name":"stdout","time":9.223043659,"data":"  Downloading tokenspeed_triton-3.9.10.post20261216-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.0 kB)\n"}
+,{"stream_name":"stdout","time":9.242251108,"data":"Requirement already satisfied: sympy\u003e=1.13.3 in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0-\u003evllm) (1.14.0)\n"}
+,{"stream_name":"stdout","time":9.242976947,"data":"Requirement already satisfied: networkx\u003e=2.5.1 in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0-\u003evllm) (3.7)\n"}
+,{"stream_name":"stdout","time":9.243763001,"data":"Requirement already satisfied: fsspec\u003e=0.8.5 in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0-\u003evllm) (2025.12.0)\n"}
+,{"stream_name":"stdout","time":9.274064838,"data":"Collecting cuda-toolkit\u003c14,\u003e=13 (from cuda-toolkit[cccl,cudart,nvcc,nvrtc]\u003c14,\u003e=13; sys_platform != \"win32\" and extra == \"cu13\"-\u003ehumming-kernels[cu13]==0.1.20-\u003evllm)\n"}
+,{"stream_name":"stdout","time":9.28821569,"data":"  Downloading cuda_toolkit-13.0.3.0-py2.py3-none-any.whl.metadata (17 kB)\n"}
+,{"stream_name":"stdout","time":9.364196712,"data":"Collecting nvidia-cudnn-cu13==9.24.0.43 (from torch==2.14.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":9.378542892,"data":"  Downloading nvidia_cudnn_cu13-9.24.0.43-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)\n"}
+,{"stream_name":"stdout","time":9.416649698,"data":"Collecting nvidia-cusparselt-cu13==0.8.1 (from torch==2.14.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":9.43097057,"data":"  Downloading nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl.metadata (12 kB)\n"}
+,{"stream_name":"stdout","time":9.475483397,"data":"Collecting nvidia-nccl-cu13==2.30.7 (from torch==2.14.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":9.489259092,"data":"  Downloading nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl.metadata (2.1 kB)\n"}
+,{"stream_name":"stdout","time":9.505698359,"data":"Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /usr/local/lib/python3.13/dist-packages (from torch==2.14.0-\u003evllm) (3.4.5)\n"}
+,{"stream_name":"stdout","time":9.555318426,"data":"Collecting triton (from humming-kernels==0.1.20-\u003ehumming-kernels[cu13]==0.1.20-\u003evllm)\n"}
+,{"stream_name":"stdout","time":9.570911544,"data":"  Downloading triton-3.8.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (978 bytes)\n"}
+,{"stream_name":"stdout","time":9.623663616,"data":"Collecting nvidia-cublas==13.1.1.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == \"Linux\"-\u003etorch==2.14.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":9.63746183,"data":"  Downloading nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)\n"}
+,{"stream_name":"stdout","time":9.654151729,"data":"Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == \"Linux\"-\u003etorch==2.14.0-\u003evllm) (13.0.88)\n"}
+,{"stream_name":"stdout","time":9.655958122,"data":"Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == \"Linux\"-\u003etorch==2.14.0-\u003evllm) (13.0.96)\n"}
+,{"stream_name":"stdout","time":9.657430409,"data":"Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == \"Linux\"-\u003etorch==2.14.0-\u003evllm) (12.0.0.61)\n"}
+,{"stream_name":"stdout","time":9.65905146,"data":"Requirement already satisfied: nvidia-nvjitlink\u003c14,\u003e=13.0.88 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == \"Linux\"-\u003etorch==2.14.0-\u003evllm) (13.0.88)\n"}
+,{"stream_name":"stdout","time":9.660397272,"data":"Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == \"Linux\"-\u003etorch==2.14.0-\u003evllm) (1.15.1.6)\n"}
+,{"stream_name":"stdout","time":9.661793642,"data":"Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == \"Linux\"-\u003etorch==2.14.0-\u003evllm) (13.0.85)\n"}
+,{"stream_name":"stdout","time":9.663239867,"data":"Requirement already satisfied: nvidia-curand==10.4.0.35.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == \"Linux\"-\u003etorch==2.14.0-\u003evllm) (10.4.0.35)\n"}
+,{"stream_name":"stdout","time":9.664883119,"data":"Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == \"Linux\"-\u003etorch==2.14.0-\u003evllm) (12.0.4.66)\n"}
+,{"stream_name":"stdout","time":9.666239728,"data":"Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == \"Linux\"-\u003etorch==2.14.0-\u003evllm) (12.6.3.3)\n"}
+,{"stream_name":"stdout","time":9.671745956,"data":"Requirement already satisfied: nvidia-nvtx==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == \"Linux\"-\u003etorch==2.14.0-\u003evllm) (13.0.85)\n"}
+,{"stream_name":"stdout","time":9.694994109,"data":"Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.13/dist-packages (from cuda-bindings-\u003ehumming-kernels==0.1.20-\u003ehumming-kernels[cu13]==0.1.20-\u003evllm) (1.8.4)\n"}
+,{"stream_name":"stdout","time":9.699831478,"data":"INFO: pip is looking at multiple versions of cuda-toolkit[cccl,cudart,nvcc,nvrtc] to determine which version is compatible with other requirements. This could take a while.\n"}
+,{"stream_name":"stdout","time":9.702197675,"data":"Collecting cuda-toolkit[cccl,cudart,nvcc,nvrtc]\u003c14,\u003e=13 (from humming-kernels[cu13]==0.1.20-\u003evllm)\n"}
+,{"stream_name":"stdout","time":9.716390556,"data":"  Downloading cuda_toolkit-13.5.1-py2.py3-none-any.whl.metadata (24 kB)\n"}
+,{"stream_name":"stdout","time":9.77650181,"data":"  Downloading cuda_toolkit-13.5.0-py2.py3-none-any.whl.metadata (24 kB)\n"}
+,{"stream_name":"stdout","time":9.832158346,"data":"  Downloading cuda_toolkit-13.4.3-py2.py3-none-any.whl.metadata (24 kB)\n"}
+,{"stream_name":"stdout","time":9.88972802,"data":"  Downloading cuda_toolkit-13.4.2-py2.py3-none-any.whl.metadata (24 kB)\n"}
+,{"stream_name":"stdout","time":9.934466178,"data":"  Downloading cuda_toolkit-13.4.1.0-py2.py3-none-any.whl.metadata (24 kB)\n"}
+,{"stream_name":"stdout","time":9.997172191,"data":"  Downloading cuda_toolkit-13.3.1-py2.py3-none-any.whl.metadata (20 kB)\n"}
+,{"stream_name":"stdout","time":10.054469325,"data":"  Downloading cuda_toolkit-13.3.0-py2.py3-none-any.whl.metadata (20 kB)\n"}
+,{"stream_name":"stdout","time":10.087919713,"data":"INFO: pip is still looking at multiple versions of cuda-toolkit[cccl,cudart,nvcc,nvrtc] to determine which version is compatible with other requirements. This could take a while.\n"}
+,{"stream_name":"stdout","time":10.103139808,"data":"  Downloading cuda_toolkit-13.2.2-py2.py3-none-any.whl.metadata (20 kB)\n"}
+,{"stream_name":"stdout","time":10.153748449,"data":"  Downloading cuda_toolkit-13.2.1-py2.py3-none-any.whl.metadata (20 kB)\n"}
+,{"stream_name":"stdout","time":10.213872853,"data":"  Downloading cuda_toolkit-13.2.0-py2.py3-none-any.whl.metadata (10 kB)\n"}
+,{"stream_name":"stdout","time":10.259113141,"data":"  Downloading cuda_toolkit-13.1.2.0-py2.py3-none-any.whl.metadata (18 kB)\n"}
+,{"stream_name":"stdout","time":10.309211391,"data":"  Downloading cuda_toolkit-13.1.1-py2.py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":10.334518826,"data":"INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.\n"}
+,{"stream_name":"stdout","time":10.351436627,"data":"  Downloading cuda_toolkit-13.1.0-py2.py3-none-any.whl.metadata (9.8 kB)\n"}
+,{"stream_name":"stdout","time":10.373952253,"data":"Requirement already satisfied: nvidia-cuda-cccl==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cccl,cudart,nvcc,nvrtc]\u003c14,\u003e=13; sys_platform != \"win32\" and extra == \"cu13\"-\u003ehumming-kernels[cu13]==0.1.20-\u003evllm) (13.0.85)\n"}
+,{"stream_name":"stdout","time":10.409413304,"data":"Collecting nvidia-cuda-crt==13.0.88.* (from cuda-toolkit[cccl,cudart,nvcc,nvrtc]\u003c14,\u003e=13; sys_platform != \"win32\" and extra == \"cu13\"-\u003ehumming-kernels[cu13]==0.1.20-\u003evllm)\n"}
+,{"stream_name":"stdout","time":10.426720067,"data":"  Downloading nvidia_cuda_crt-13.0.88-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)\n"}
+,{"stream_name":"stdout","time":10.445293209,"data":"Requirement already satisfied: nvidia-cuda-nvcc==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cccl,cudart,nvcc,nvrtc]\u003c14,\u003e=13; sys_platform != \"win32\" and extra == \"cu13\"-\u003ehumming-kernels[cu13]==0.1.20-\u003evllm) (13.0.88)\n"}
+,{"stream_name":"stdout","time":10.447049982,"data":"Requirement already satisfied: nvidia-nvvm==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cccl,cudart,nvcc,nvrtc]\u003c14,\u003e=13; sys_platform != \"win32\" and extra == \"cu13\"-\u003ehumming-kernels[cu13]==0.1.20-\u003evllm) (13.0.88)\n"}
+,{"stream_name":"stdout","time":10.450427821,"data":"Requirement already satisfied: typing-inspection\u003e=0.4.2 in /usr/local/lib/python3.13/dist-packages (from fastapi\u003c0.137.0,\u003e=0.133.0-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (0.4.4)\n"}
+,{"stream_name":"stdout","time":10.451214572,"data":"Requirement already satisfied: annotated-doc\u003e=0.0.2 in /usr/local/lib/python3.13/dist-packages (from fastapi\u003c0.137.0,\u003e=0.133.0-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (0.0.5)\n"}
+,{"stream_name":"stdout","time":10.490290996,"data":"Collecting fastapi-cli\u003e=0.0.8 (from fastapi-cli[standard]\u003e=0.0.8; extra == \"standard\"-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":10.504741401,"data":"  Downloading fastapi_cli-0.0.35-py3-none-any.whl.metadata (6.8 kB)\n"}
+,{"stream_name":"stdout","time":10.766924093,"data":"Collecting fastar\u003e=0.9.0 (from fastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":10.784098462,"data":"  Downloading fastar-0.12.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)\n"}
+,{"stream_name":"stdout","time":10.800353541,"data":"Requirement already satisfied: httpx\u003c1.0.0,\u003e=0.23.0 in /usr/local/lib/python3.13/dist-packages (from fastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (0.28.1)\n"}
+,{"stream_name":"stdout","time":10.801701642,"data":"Requirement already satisfied: python-multipart\u003e=0.0.18 in /usr/local/lib/python3.13/dist-packages (from fastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (0.0.32)\n"}
+,{"stream_name":"stdout","time":10.802785324,"data":"Requirement already satisfied: email-validator\u003e=2.0.0 in /usr/local/lib/python3.13/dist-packages (from fastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (2.4.0)\n"}
+,{"stream_name":"stdout","time":10.804010462,"data":"Requirement already satisfied: uvicorn\u003e=0.12.0 in /usr/local/lib/python3.13/dist-packages (from uvicorn[standard]\u003e=0.12.0; extra == \"standard\"-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (0.54.0)\n"}
+,{"stream_name":"stdout","time":10.805445578,"data":"Requirement already satisfied: pydantic-settings\u003e=2.0.0 in /usr/local/lib/python3.13/dist-packages (from fastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (2.16.3)\n"}
+,{"stream_name":"stdout","time":10.83926346,"data":"Collecting pydantic-extra-types\u003e=2.0.0 (from fastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":10.854135682999999,"data":"  Downloading pydantic_extra_types-2.11.1-py3-none-any.whl.metadata (4.2 kB)\n"}
+,{"stream_name":"stdout","time":10.887705331,"data":"Requirement already satisfied: anyio in /usr/local/lib/python3.13/dist-packages (from httpx\u003c1.0.0,\u003e=0.23.0-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (4.15.1)\n"}
+,{"stream_name":"stdout","time":10.888449725,"data":"Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.13/dist-packages (from httpx\u003c1.0.0,\u003e=0.23.0-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (1.0.9)\n"}
+,{"stream_name":"stdout","time":10.889168215,"data":"Requirement already satisfied: idna in /usr/local/lib/python3.13/dist-packages (from httpx\u003c1.0.0,\u003e=0.23.0-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (3.20)\n"}
+,{"stream_name":"stdout","time":10.898428274,"data":"Requirement already satisfied: h11\u003e=0.16 in /usr/local/lib/python3.13/dist-packages (from httpcore==1.*-\u003ehttpx\u003c1.0.0,\u003e=0.23.0-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (0.16.0)\n"}
+,{"stream_name":"stdout","time":10.907076055,"data":"Requirement already satisfied: httpx2\u003e=2.10.0 in /usr/local/lib/python3.13/dist-packages (from mcp\u003c3.0.0,\u003e=2.2.0-\u003evllm) (2.16.0)\n"}
+,{"stream_name":"stdout","time":10.94145405,"data":"Collecting mcp-types==2.4.0 (from mcp\u003c3.0.0,\u003e=2.2.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":10.955542967,"data":"  Downloading mcp_types-2.4.0-py3-none-any.whl.metadata (2.0 kB)\n"}
+,{"stream_name":"stdout","time":10.974292988,"data":"Requirement already satisfied: pyjwt\u003e=2.10.1 in /usr/local/lib/python3.13/dist-packages (from pyjwt[crypto]\u003e=2.10.1-\u003emcp\u003c3.0.0,\u003e=2.2.0-\u003evllm) (2.15.1)\n"}
+,{"stream_name":"stdout","time":11.043056815,"data":"Collecting sse-starlette\u003e=3.0.0 (from mcp\u003c3.0.0,\u003e=2.2.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":11.059652325,"data":"  Downloading sse_starlette-4.0.1-py3-none-any.whl.metadata (20 kB)\n"}
+,{"stream_name":"stdout","time":11.08935217,"data":"Requirement already satisfied: jmespath in /usr/local/lib/python3.13/dist-packages (from model-hosting-container-standards\u003c1.0.0,\u003e=0.1.14-\u003evllm) (1.1.0)\n"}
+,{"stream_name":"stdout","time":11.127452013,"data":"Collecting supervisor\u003e=4.2.0 (from model-hosting-container-standards\u003c1.0.0,\u003e=0.1.14-\u003evllm)\n"}
+,{"stream_name":"stdout","time":11.14182117,"data":"  Downloading supervisor-4.3.0-py2.py3-none-any.whl.metadata (87 kB)\n"}
+,{"stream_name":"stdout","time":11.286403809,"data":"Requirement already satisfied: typer in /usr/local/lib/python3.13/dist-packages (from transformers\u003c5.26.0,\u003e=5.16.1-\u003evllm) (0.27.3)\n"}
+,{"stream_name":"stdout","time":11.412741577,"data":"Collecting hf-xet\u003c2.0.0,\u003e=1.8.0 (from huggingface_hub\u003e=2.0.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":11.426922349,"data":"  Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)\n"}
+,{"stream_name":"stdout","time":11.455212839,"data":"Requirement already satisfied: httpcore2==2.16.0 in /usr/local/lib/python3.13/dist-packages (from httpx2\u003e=2.10.0-\u003emcp\u003c3.0.0,\u003e=2.2.0-\u003evllm) (2.16.0)\n"}
+,{"stream_name":"stdout","time":11.456559341,"data":"Requirement already satisfied: truststore\u003e=0.10 in /usr/local/lib/python3.13/dist-packages (from httpx2\u003e=2.10.0-\u003emcp\u003c3.0.0,\u003e=2.2.0-\u003evllm) (0.10.5)\n"}
+,{"stream_name":"stdout","time":11.48923996,"data":"Requirement already satisfied: aiohappyeyeballs\u003e=2.5.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp\u003e=3.14.4-\u003evllm) (2.7.1)\n"}
+,{"stream_name":"stdout","time":11.489985941,"data":"Requirement already satisfied: aiosignal\u003e=1.4.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp\u003e=3.14.4-\u003evllm) (1.4.0)\n"}
+,{"stream_name":"stdout","time":11.490768463,"data":"Requirement already satisfied: attrs\u003e=17.3.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp\u003e=3.14.4-\u003evllm) (26.1.0)\n"}
+,{"stream_name":"stdout","time":11.493606809,"data":"Requirement already satisfied: frozenlist\u003e=1.1.1 in /usr/local/lib/python3.13/dist-packages (from aiohttp\u003e=3.14.4-\u003evllm) (1.8.0)\n"}
+,{"stream_name":"stdout","time":11.49446095,"data":"Requirement already satisfied: propcache\u003e=0.2.0 in /usr/local/lib/python3.13/dist-packages (from aiohttp\u003e=3.14.4-\u003evllm) (0.5.4)\n"}
+,{"stream_name":"stdout","time":11.495398443,"data":"Requirement already satisfied: yarl\u003c2.0,\u003e=1.25.1 in /usr/local/lib/python3.13/dist-packages (from aiohttp\u003e=3.14.4-\u003evllm) (1.25.1)\n"}
+,{"stream_name":"stdout","time":11.532262973,"data":"Requirement already satisfied: docstring-parser\u003c1,\u003e=0.15 in /usr/local/lib/python3.13/dist-packages (from anthropic\u003e=0.71.0-\u003evllm) (0.18.0)\n"}
+,{"stream_name":"stdout","time":11.533100347,"data":"Requirement already satisfied: jiter\u003c1,\u003e=0.4.0 in /usr/local/lib/python3.13/dist-packages (from anthropic\u003e=0.71.0-\u003evllm) (0.10.0)\n"}
+,{"stream_name":"stdout","time":11.53531328,"data":"Requirement already satisfied: sniffio\u003c2,\u003e=1 in /usr/local/lib/python3.13/dist-packages (from anthropic\u003e=0.71.0-\u003evllm) (1.3.1)\n"}
+,{"stream_name":"stdout","time":11.564945904,"data":"Requirement already satisfied: annotated-types\u003e=0.6.0 in /usr/local/lib/python3.13/dist-packages (from pydantic\u003e=2.12.0-\u003evllm) (0.8.0)\n"}
+,{"stream_name":"stdout","time":11.565616538,"data":"Requirement already satisfied: pydantic-core==2.50.1 in /usr/local/lib/python3.13/dist-packages (from pydantic\u003e=2.12.0-\u003evllm) (2.50.1)\n"}
+,{"stream_name":"stdout","time":11.622636921,"data":"Requirement already satisfied: dnspython\u003e=2.0.0 in /usr/local/lib/python3.13/dist-packages (from email-validator\u003e=2.0.0-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (2.9.2)\n"}
+,{"stream_name":"stdout","time":11.673131507,"data":"Collecting rich-toolkit\u003e=0.14.8 (from fastapi-cli\u003e=0.0.8-\u003efastapi-cli[standard]\u003e=0.0.8; extra == \"standard\"-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":11.687680891,"data":"  Downloading rich_toolkit-0.20.6-py3-none-any.whl.metadata (3.0 kB)\n"}
+,{"stream_name":"stdout","time":11.749372927,"data":"Collecting fastapi-cloud-cli\u003e=0.1.1 (from fastapi-cli[standard]\u003e=0.0.8; extra == \"standard\"-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":11.763179681,"data":"  Downloading fastapi_cloud_cli-0.29.3-py3-none-any.whl.metadata (3.3 kB)\n"}
+,{"stream_name":"stdout","time":12.063041675,"data":"Collecting rignore\u003e=0.5.1 (from fastapi-cloud-cli\u003e=0.1.1-\u003efastapi-cli[standard]\u003e=0.0.8; extra == \"standard\"-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":12.077463384,"data":"  Downloading rignore-0.8.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)\n"}
+,{"stream_name":"stdout","time":12.092955614,"data":"Requirement already satisfied: sentry-sdk\u003e=2.20.0 in /usr/local/lib/python3.13/dist-packages (from fastapi-cloud-cli\u003e=0.1.1-\u003efastapi-cli[standard]\u003e=0.0.8; extra == \"standard\"-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (2.73.0)\n"}
+,{"stream_name":"stdout","time":12.121636538,"data":"Collecting detect-installer\u003e=0.1.0 (from fastapi-cloud-cli\u003e=0.1.1-\u003efastapi-cli[standard]\u003e=0.0.8; extra == \"standard\"-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":12.136981231,"data":"  Downloading detect_installer-0.2.1-py3-none-any.whl.metadata (1.2 kB)\n"}
+,{"stream_name":"stdout","time":12.183734131,"data":"Collecting agent-detector\u003e=1.1.0 (from fastapi-cloud-cli\u003e=0.1.1-\u003efastapi-cli[standard]\u003e=0.0.8; extra == \"standard\"-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":12.198165152,"data":"  Downloading agent_detector-2.0.0-py3-none-any.whl.metadata (6.6 kB)\n"}
+,{"stream_name":"stdout","time":12.282666643,"data":"Requirement already satisfied: MarkupSafe\u003e=2.0 in /usr/local/lib/python3.13/dist-packages (from jinja2-\u003ehumming-kernels==0.1.20-\u003ehumming-kernels[cu13]==0.1.20-\u003evllm) (3.0.4)\n"}
+,{"stream_name":"stdout","time":12.287535725,"data":"Requirement already satisfied: jsonschema-specifications\u003e=2023.03.6 in /usr/local/lib/python3.13/dist-packages (from jsonschema\u003e=4.23.0-\u003evllm) (2025.9.1)\n"}
+,{"stream_name":"stdout","time":12.28826551,"data":"Requirement already satisfied: referencing\u003e=0.28.4 in /usr/local/lib/python3.13/dist-packages (from jsonschema\u003e=4.23.0-\u003evllm) (0.37.0)\n"}
+,{"stream_name":"stdout","time":12.289010523,"data":"Requirement already satisfied: rpds-py\u003e=0.25.0 in /usr/local/lib/python3.13/dist-packages (from jsonschema\u003e=4.23.0-\u003evllm) (2026.9.1)\n"}
+,{"stream_name":"stdout","time":12.387119973,"data":"Collecting cuda-core~=1.0 (from nccl-extensions\u003e=0.1.0-\u003eflashinfer-python==0.7.6.post1-\u003evllm)\n"}
+,{"stream_name":"stdout","time":12.402514901,"data":"  Downloading cuda_core-1.3.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)\n"}
+,{"stream_name":"stdout","time":12.443514214,"data":"Requirement already satisfied: distro\u003c2,\u003e=1.7.0 in /usr/local/lib/python3.13/dist-packages (from openai\u003e=2.25.0-\u003evllm) (1.9.0)\n"}
+,{"stream_name":"stdout","time":12.498602581,"data":"Collecting opentelemetry-exporter-otlp-proto-grpc==1.46.2 (from opentelemetry-exporter-otlp\u003e=1.45.1-\u003evllm)\n"}
+,{"stream_name":"stdout","time":12.514905783,"data":"  Downloading opentelemetry_exporter_otlp_proto_grpc-1.46.2-py3-none-any.whl.metadata (2.7 kB)\n"}
+,{"stream_name":"stdout","time":12.571640601,"data":"Collecting opentelemetry-exporter-otlp-proto-http==1.46.2 (from opentelemetry-exporter-otlp\u003e=1.45.1-\u003evllm)\n"}
+,{"stream_name":"stdout","time":12.585754638000001,"data":"  Downloading opentelemetry_exporter_otlp_proto_http-1.46.2-py3-none-any.whl.metadata (3.1 kB)\n"}
+,{"stream_name":"stdout","time":12.604463917,"data":"Requirement already satisfied: googleapis-common-protos~=1.57 in /usr/local/lib/python3.13/dist-packages (from opentelemetry-exporter-otlp-proto-grpc==1.46.2-\u003eopentelemetry-exporter-otlp\u003e=1.45.1-\u003evllm) (1.76.0)\n"}
+,{"stream_name":"stdout","time":12.605619261,"data":"Requirement already satisfied: grpcio\u003c2.0.0,\u003e=1.66.2 in /usr/local/lib/python3.13/dist-packages (from opentelemetry-exporter-otlp-proto-grpc==1.46.2-\u003eopentelemetry-exporter-otlp\u003e=1.45.1-\u003evllm) (1.85.1)\n"}
+,{"stream_name":"stdout","time":12.638081055,"data":"Collecting opentelemetry-exporter-otlp-common==0.67b2 (from opentelemetry-exporter-otlp-proto-grpc==1.46.2-\u003eopentelemetry-exporter-otlp\u003e=1.45.1-\u003evllm)\n"}
+,{"stream_name":"stdout","time":12.652475723,"data":"  Downloading opentelemetry_exporter_otlp_common-0.67b2-py3-none-any.whl.metadata (2.0 kB)\n"}
+,{"stream_name":"stdout","time":12.70121854,"data":"Collecting opentelemetry-exporter-otlp-proto-common==1.46.2 (from opentelemetry-exporter-otlp-proto-grpc==1.46.2-\u003eopentelemetry-exporter-otlp\u003e=1.45.1-\u003evllm)\n"}
+,{"stream_name":"stdout","time":12.715294021,"data":"  Downloading opentelemetry_exporter_otlp_proto_common-1.46.2-py3-none-any.whl.metadata (1.9 kB)\n"}
+,{"stream_name":"stdout","time":12.770474944,"data":"Collecting opentelemetry-proto==1.46.2 (from opentelemetry-exporter-otlp-proto-grpc==1.46.2-\u003eopentelemetry-exporter-otlp\u003e=1.45.1-\u003evllm)\n"}
+,{"stream_name":"stdout","time":12.784583703,"data":"  Downloading opentelemetry_proto-1.46.2-py3-none-any.whl.metadata (2.4 kB)\n"}
+,{"stream_name":"stdout","time":12.837750134,"data":"Collecting opentelemetry-exporter-http-transport==0.67b2 (from opentelemetry-exporter-http-transport[requests]==0.67b2-\u003eopentelemetry-exporter-otlp-proto-http==1.46.2-\u003eopentelemetry-exporter-otlp\u003e=1.45.1-\u003evllm)\n"}
+,{"stream_name":"stdout","time":12.85181815,"data":"  Downloading opentelemetry_exporter_http_transport-0.67b2-py3-none-any.whl.metadata (2.9 kB)\n"}
+,{"stream_name":"stdout","time":12.939181711,"data":"Collecting opentelemetry-semantic-conventions==0.67b2 (from opentelemetry-sdk\u003e=1.45.1-\u003evllm)\n"}
+,{"stream_name":"stdout","time":12.953417786,"data":"  Downloading opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl.metadata (2.5 kB)\n"}
+,{"stream_name":"stdout","time":12.996262497,"data":"Requirement already satisfied: charset_normalizer\u003c4,\u003e=2 in /usr/local/lib/python3.13/dist-packages (from requests\u003e=2.33.0-\u003evllm) (3.4.9)\n"}
+,{"stream_name":"stdout","time":12.997180898,"data":"Requirement already satisfied: urllib3\u003c3,\u003e=1.26 in /usr/local/lib/python3.13/dist-packages (from requests\u003e=2.33.0-\u003evllm) (2.8.0)\n"}
+,{"stream_name":"stdout","time":13.128398777,"data":"Collecting pycountry\u003e=23 (from pydantic-extra-types[pycountry]\u003e=2.10.5-\u003emistral_common\u003e=1.13.0-\u003emistral_common[image]\u003e=1.13.0-\u003evllm)\n"}
+,{"stream_name":"stdout","time":13.142486135,"data":"  Downloading pycountry-26.2.16-py3-none-any.whl.metadata (12 kB)\n"}
+,{"stream_name":"stdout","time":13.16744883,"data":"Requirement already satisfied: python-dotenv\u003e=1.2.2 in /usr/local/lib/python3.13/dist-packages (from pydantic-settings\u003e=2.0.0-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (1.2.4)\n"}
+,{"stream_name":"stdout","time":13.181366431,"data":"Requirement already satisfied: cryptography\u003e=3.4.0 in /usr/local/lib/python3.13/dist-packages (from pyjwt[crypto]\u003e=2.10.1-\u003emcp\u003c3.0.0,\u003e=2.2.0-\u003evllm) (50.0.2)\n"}
+,{"stream_name":"stdout","time":13.189075381,"data":"Requirement already satisfied: cffi\u003e=2.0.0 in /usr/local/lib/python3.13/dist-packages (from cryptography\u003e=3.4.0-\u003epyjwt[crypto]\u003e=2.10.1-\u003emcp\u003c3.0.0,\u003e=2.2.0-\u003evllm) (2.1.1)\n"}
+,{"stream_name":"stdout","time":13.193882994,"data":"Requirement already satisfied: pycparser in /usr/local/lib/python3.13/dist-packages (from cffi\u003e=2.0.0-\u003ecryptography\u003e=3.4.0-\u003epyjwt[crypto]\u003e=2.10.1-\u003emcp\u003c3.0.0,\u003e=2.2.0-\u003evllm) (3.12)\n"}
+,{"stream_name":"stdout","time":13.230018656,"data":"Requirement already satisfied: rich\u003e=13.7.1 in /usr/local/lib/python3.13/dist-packages (from rich-toolkit\u003e=0.14.8-\u003efastapi-cli\u003e=0.0.8-\u003efastapi-cli[standard]\u003e=0.0.8; extra == \"standard\"-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (13.9.4)\n"}
+,{"stream_name":"stdout","time":13.235739642,"data":"Requirement already satisfied: markdown-it-py\u003e=2.2.0 in /usr/local/lib/python3.13/dist-packages (from rich\u003e=13.7.1-\u003erich-toolkit\u003e=0.14.8-\u003efastapi-cli\u003e=0.0.8-\u003efastapi-cli[standard]\u003e=0.0.8; extra == \"standard\"-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (4.2.0)\n"}
+,{"stream_name":"stdout","time":13.23658635,"data":"Requirement already satisfied: pygments\u003c3.0.0,\u003e=2.13.0 in /usr/local/lib/python3.13/dist-packages (from rich\u003e=13.7.1-\u003erich-toolkit\u003e=0.14.8-\u003efastapi-cli\u003e=0.0.8-\u003efastapi-cli[standard]\u003e=0.0.8; extra == \"standard\"-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (2.21.0)\n"}
+,{"stream_name":"stdout","time":13.250067542,"data":"Requirement already satisfied: mdurl~=0.1 in /usr/local/lib/python3.13/dist-packages (from markdown-it-py\u003e=2.2.0-\u003erich\u003e=13.7.1-\u003erich-toolkit\u003e=0.14.8-\u003efastapi-cli\u003e=0.0.8-\u003efastapi-cli[standard]\u003e=0.0.8; extra == \"standard\"-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (0.1.2)\n"}
+,{"stream_name":"stdout","time":13.312096548,"data":"Requirement already satisfied: mpmath\u003c1.4,\u003e=1.1.0 in /usr/local/lib/python3.13/dist-packages (from sympy\u003e=1.13.3-\u003etorch==2.14.0-\u003evllm) (1.3.0)\n"}
+,{"stream_name":"stdout","time":13.352616243,"data":"Requirement already satisfied: shellingham\u003e=1.3.0 in /usr/local/lib/python3.13/dist-packages (from typer-\u003etransformers\u003c5.26.0,\u003e=5.16.1-\u003evllm) (1.5.4)\n"}
+,{"stream_name":"stdout","time":13.380224909,"data":"Requirement already satisfied: httptools\u003e=0.8.0 in /usr/local/lib/python3.13/dist-packages (from uvicorn[standard]\u003e=0.12.0; extra == \"standard\"-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (0.9.0)\n"}
+,{"stream_name":"stdout","time":13.381715898,"data":"Requirement already satisfied: uvloop\u003e=0.15.1 in /usr/local/lib/python3.13/dist-packages (from uvicorn[standard]\u003e=0.12.0; extra == \"standard\"-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (0.23.0)\n"}
+,{"stream_name":"stdout","time":13.38310566,"data":"Requirement already satisfied: websockets\u003e=13.0 in /usr/local/lib/python3.13/dist-packages (from uvicorn[standard]\u003e=0.12.0; extra == \"standard\"-\u003efastapi[standard]\u003c0.137.0,\u003e=0.133.0-\u003evllm) (15.0.1)\n"}
+,{"stream_name":"stdout","time":13.561788403,"data":"Downloading vllm-0.35.0-cp38-abi3-manylinux_2_28_x86_64.whl (214.9 MB)\n"}
+,{"stream_name":"stdout","time":16.610914344,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 214.9/214.9 MB 70.8 MB/s  0:00:03\n"}
+,{"stream_name":"stdout","time":16.645267898,"data":"Downloading apache_tvm_ffi-0.1.11-cp312-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (2.7 MB)\n"}
+,{"stream_name":"stdout","time":16.754134932,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 23.4 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":16.787070426,"data":"Downloading compressed_tensors-0.20.1-py3-none-any.whl (260 kB)\n"}
+,{"stream_name":"stdout","time":16.849104255,"data":"Downloading depyf-0.20.0-py3-none-any.whl (39 kB)\n"}
+,{"stream_name":"stdout","time":16.891822306999998,"data":"Downloading flashinfer_python-0.7.6.post1-py3-none-any.whl (96.9 MB)\n"}
+,{"stream_name":"stdout","time":18.983253704,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 96.9/96.9 MB 46.4 MB/s  0:00:02\n"}
+,{"stream_name":"stdout","time":18.999310506,"data":"Downloading humming_kernels-0.1.20-cp310-abi3-manylinux_2_28_x86_64.whl (616 kB)\n"}
+,{"stream_name":"stdout","time":19.025451382,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 616.4/616.4 kB 15.1 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":19.040281072,"data":"Downloading lark-1.2.2-py3-none-any.whl (111 kB)\n"}
+,{"stream_name":"stdout","time":19.091347962,"data":"Downloading numba-0.65.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.8 MB)\n"}
+,{"stream_name":"stdout","time":19.162363186,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 53.2 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":19.176748716,"data":"Downloading nvidia_cutlass_dsl-4.8.0-py3-none-any.whl (10 kB)\n"}
+,{"stream_name":"stdout","time":19.210079621,"data":"Downloading nvidia_cutlass_dsl_libs_base-4.8.0-cp313-cp313-manylinux_2_28_x86_64.whl (3.1 MB)\n"}
+,{"stream_name":"stdout","time":19.265095342,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 53.6 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":19.282060432,"data":"Downloading nvidia_cutlass_dsl_libs_core-4.8.0-py3-none-any.whl (1.6 MB)\n"}
+,{"stream_name":"stdout","time":19.324113691,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 35.0 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":19.339255895,"data":"Downloading nvidia_cutlass_dsl_libs_cu12-4.8.0-cp313-cp313-manylinux_2_28_x86_64.whl (91.7 MB)\n"}
+,{"stream_name":"stdout","time":20.653170507,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 91.7/91.7 MB 69.8 MB/s  0:00:01\n"}
+,{"stream_name":"stdout","time":20.671797098,"data":"Downloading nvidia_cutlass_dsl_libs_cu13-4.8.0-cp313-cp313-manylinux_2_28_x86_64.whl (92.0 MB)\n"}
+,{"stream_name":"stdout","time":22.080293593,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.0/92.0 MB 65.3 MB/s  0:00:01\n"}
+,{"stream_name":"stdout","time":22.098375834,"data":"Downloading nvtx-0.2.15-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (782 kB)\n"}
+,{"stream_name":"stdout","time":22.126064414,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 782.6/782.6 kB 21.0 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":22.143360183,"data":"Downloading outlines_core-0.2.14-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.3 MB)\n"}
+,{"stream_name":"stdout","time":22.196184416,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 41.6 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":22.214473646,"data":"Downloading quack_kernels-0.6.5-py3-none-any.whl (729 kB)\n"}
+,{"stream_name":"stdout","time":22.243634358,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 729.6/729.6 kB 17.7 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":22.263986847,"data":"Downloading tilelang-0.1.12-cp38-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (50.5 MB)\n"}
+,{"stream_name":"stdout","time":22.923955865,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.5/50.5 MB 76.5 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":22.940392514,"data":"Downloading tokenspeed_mla-2.0.3-py3-none-any.whl (238 kB)\n"}
+,{"stream_name":"stdout","time":22.994948753,"data":"Downloading torch-2.14.0-cp313-cp313-manylinux_2_28_x86_64.whl (554.6 MB)\n"}
+,{"stream_name":"stdout","time":32.167638392,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 554.6/554.6 MB 44.0 MB/s  0:00:09\n"}
+,{"stream_name":"stdout","time":32.182561022,"data":"Downloading cuda_toolkit-13.0.3.0-py2.py3-none-any.whl (2.5 kB)\n"}
+,{"stream_name":"stdout","time":33.015103761,"data":"Downloading nvidia_cudnn_cu13-9.24.0.43-py3-none-manylinux_2_27_x86_64.whl (553.1 MB)\n"}
+,{"stream_name":"stdout","time":43.571473394,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 553.1/553.1 MB 40.9 MB/s  0:00:10\n"}
+,{"stream_name":"stdout","time":43.586641664,"data":"Downloading nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl (170.1 MB)\n"}
+,{"stream_name":"stdout","time":46.646086815,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 170.1/170.1 MB 55.6 MB/s  0:00:03\n"}
+,{"stream_name":"stdout","time":46.660673505,"data":"Downloading nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl (216.0 MB)\n"}
+,{"stream_name":"stdout","time":52.561082195,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 216.0/216.0 MB 36.6 MB/s  0:00:05\n"}
+,{"stream_name":"stdout","time":52.578544538,"data":"Downloading torchaudio-2.11.1-py3-none-manylinux_2_28_x86_64.whl (1.8 MB)\n"}
+,{"stream_name":"stdout","time":52.621499317,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 40.4 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":52.635524432,"data":"Downloading torchvision-0.29.2-py3-none-manylinux_2_28_x86_64.whl (7.6 MB)\n"}
+,{"stream_name":"stdout","time":52.762126121,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.6/7.6 MB 59.4 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":52.779298195,"data":"Downloading xgrammar-0.2.9-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.3 MB)\n"}
+,{"stream_name":"stdout","time":52.810731586,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 38.1 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":52.82544378,"data":"Downloading fastapi-0.136.3-py3-none-any.whl (117 kB)\n"}
+,{"stream_name":"stdout","time":52.867557719,"data":"Downloading llguidance-1.7.6-cp39-abi3-manylinux_2_31_x86_64.whl (3.1 MB)\n"}
+,{"stream_name":"stdout","time":52.918768845,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 58.3 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":52.938083737,"data":"Downloading llvmlite-0.47.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (56.3 MB)\n"}
+,{"stream_name":"stdout","time":53.751479075,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 MB 69.1 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":53.766057366,"data":"Downloading mcp-2.4.0-py3-none-any.whl (513 kB)\n"}
+,{"stream_name":"stdout","time":53.800657911,"data":"Downloading mcp_types-2.4.0-py3-none-any.whl (69 kB)\n"}
+,{"stream_name":"stdout","time":53.832217512,"data":"Downloading model_hosting_container_standards-0.1.17-py3-none-any.whl (132 kB)\n"}
+,{"stream_name":"stdout","time":53.863485587,"data":"Downloading nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl (423.1 MB)\n"}
+,{"stream_name":"stdout","time":60.92079214,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 423.1/423.1 MB 49.8 MB/s  0:00:07\n"}
+,{"stream_name":"stdout","time":60.939567484,"data":"Downloading nvidia_cuda_crt-13.0.88-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (134 kB)\n"}
+,{"stream_name":"stdout","time":60.971176145,"data":"Downloading setuptools-80.10.2-py3-none-any.whl (1.1 MB)\n"}
+,{"stream_name":"stdout","time":61.007769528,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 25.6 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":61.023252096,"data":"Downloading huggingface_hub-2.8.0-py3-none-any.whl (874 kB)\n"}
+,{"stream_name":"stdout","time":61.054751595,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 874.9/874.9 kB 22.3 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":61.070325491,"data":"Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)\n"}
+,{"stream_name":"stdout","time":61.149817386,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 54.6 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":61.171186173,"data":"Downloading triton-3.8.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (248.0 MB)\n"}
+,{"stream_name":"stdout","time":68.134718503,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 248.0/248.0 MB 35.6 MB/s  0:00:06\n"}
+,{"stream_name":"stdout","time":68.149195586,"data":"Downloading z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (29.3 MB)\n"}
+,{"stream_name":"stdout","time":68.545677406,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.3/29.3 MB 73.9 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":68.560428058,"data":"Downloading anthropic-2.24.0-py3-none-any.whl (3.2 MB)\n"}
+,{"stream_name":"stdout","time":68.614300024,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 58.4 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":68.628638959,"data":"Downloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)\n"}
+,{"stream_name":"stdout","time":68.662464204,"data":"Downloading cuda_tile-1.9.0-cp313-cp313-manylinux2014_x86_64.whl (602 kB)\n"}
+,{"stream_name":"stdout","time":68.684539758,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 602.4/602.4 kB 17.7 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":68.698624964,"data":"Downloading fastapi_cli-0.0.35-py3-none-any.whl (14 kB)\n"}
+,{"stream_name":"stdout","time":68.728014048,"data":"Downloading fastapi_cloud_cli-0.29.3-py3-none-any.whl (118 kB)\n"}
+,{"stream_name":"stdout","time":68.757866024,"data":"Downloading agent_detector-2.0.0-py3-none-any.whl (9.4 kB)\n"}
+,{"stream_name":"stdout","time":68.786818979,"data":"Downloading detect_installer-0.2.1-py3-none-any.whl (5.4 kB)\n"}
+,{"stream_name":"stdout","time":68.819436899,"data":"Downloading fastar-0.12.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (807 kB)\n"}
+,{"stream_name":"stdout","time":68.840340634,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.6/807.6 kB 30.1 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":68.859678477,"data":"Downloading fastsafetensors-0.5.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (2.7 MB)\n"}
+,{"stream_name":"stdout","time":68.907587557,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 55.6 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":68.923772565,"data":"Downloading instanttensor-0.2.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.4 MB)\n"}
+,{"stream_name":"stdout","time":69.028044133,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 70.2 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":69.047707952,"data":"Downloading mistral_common-1.13.1-py3-none-any.whl (6.6 MB)\n"}
+,{"stream_name":"stdout","time":69.143629145,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 68.1 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":69.162503185,"data":"Downloading nccl_extensions-0.3.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (26.9 MB)\n"}
+,{"stream_name":"stdout","time":69.506356368,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 26.9/26.9 MB 78.3 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":69.525194415,"data":"Downloading cuda_core-1.3.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (7.2 MB)\n"}
+,{"stream_name":"stdout","time":70.975387297,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 4.8 MB/s  0:00:01\n"}
+,{"stream_name":"stdout","time":70.993585312,"data":"Downloading nccl4py-0.7.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (3.7 MB)\n"}
+,{"stream_name":"stdout","time":71.054921055,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 59.8 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":71.073995701,"data":"Downloading nvidia_cudnn_frontend-1.35.1-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (30.2 MB)\n"}
+,{"stream_name":"stdout","time":71.458529082,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 30.2/30.2 MB 78.6 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":71.473018238,"data":"Downloading opentelemetry_exporter_otlp-1.46.2-py3-none-any.whl (6.7 kB)\n"}
+,{"stream_name":"stdout","time":71.503360217,"data":"Downloading opentelemetry_exporter_otlp_proto_grpc-1.46.2-py3-none-any.whl (20 kB)\n"}
+,{"stream_name":"stdout","time":71.534022752,"data":"Downloading opentelemetry_exporter_otlp_common-0.67b2-py3-none-any.whl (12 kB)\n"}
+,{"stream_name":"stdout","time":71.56295003,"data":"Downloading opentelemetry_exporter_otlp_proto_common-1.46.2-py3-none-any.whl (15 kB)\n"}
+,{"stream_name":"stdout","time":71.590841227,"data":"Downloading opentelemetry_exporter_otlp_proto_http-1.46.2-py3-none-any.whl (22 kB)\n"}
+,{"stream_name":"stdout","time":71.620745501,"data":"Downloading opentelemetry_exporter_http_transport-0.67b2-py3-none-any.whl (14 kB)\n"}
+,{"stream_name":"stdout","time":71.64796311,"data":"Downloading opentelemetry_proto-1.46.2-py3-none-any.whl (72 kB)\n"}
+,{"stream_name":"stdout","time":71.678793124,"data":"Downloading opentelemetry_sdk-1.46.2-py3-none-any.whl (143 kB)\n"}
+,{"stream_name":"stdout","time":71.7080521,"data":"Downloading opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl (223 kB)\n"}
+,{"stream_name":"stdout","time":71.739300319,"data":"Downloading opentelemetry_semantic_conventions_ai-0.5.1-py3-none-any.whl (11 kB)\n"}
+,{"stream_name":"stdout","time":71.772797088,"data":"Downloading oss_harmony-0.0.12-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.5 MB)\n"}
+,{"stream_name":"stdout","time":71.834340607,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 56.2 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":71.849642274,"data":"Downloading portalocker-4.5.0-py3-none-any.whl (166 kB)\n"}
+,{"stream_name":"stdout","time":71.897427066,"data":"Downloading prometheus_fastapi_instrumentator-8.1.1-py3-none-any.whl (21 kB)\n"}
+,{"stream_name":"stdout","time":71.927352706,"data":"Downloading pydantic_extra_types-2.11.1-py3-none-any.whl (79 kB)\n"}
+,{"stream_name":"stdout","time":71.957255532,"data":"Downloading pycountry-26.2.16-py3-none-any.whl (8.0 MB)\n"}
+,{"stream_name":"stdout","time":72.084883161,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.0/8.0 MB 62.6 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":72.11673464,"data":"Downloading pynvvideocodec-3.0.0-cp313-cp313-manylinux_2_28_x86_64.whl (16.3 MB)\n"}
+,{"stream_name":"stdout","time":72.356770179,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.3/16.3 MB 67.6 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":72.372431866,"data":"Downloading rich_toolkit-0.20.6-py3-none-any.whl (39 kB)\n"}
+,{"stream_name":"stdout","time":72.425679572,"data":"Downloading rignore-0.8.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (928 kB)\n"}
+,{"stream_name":"stdout","time":72.460790004,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 928.0/928.0 kB 21.0 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":72.474984952,"data":"Downloading sse_starlette-4.0.1-py3-none-any.whl (23 kB)\n"}
+,{"stream_name":"stdout","time":72.523517191,"data":"Downloading supervisor-4.3.0-py2.py3-none-any.whl (320 kB)\n"}
+,{"stream_name":"stdout","time":72.562185836,"data":"Downloading tokenspeed_triton-3.9.10.post20261216-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (95.1 MB)\n"}
+,{"stream_name":"stdout","time":73.834228303,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 95.1/95.1 MB 74.8 MB/s  0:00:01\n"}
+,{"stream_name":"stdout","time":73.850826075,"data":"Downloading torchcodec-1.0.0-py3-none-manylinux_2_27_x86_64.whl (10.0 MB)\n"}
+,{"stream_name":"stdout","time":73.984579057,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.0/10.0 MB 74.7 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":73.998943396,"data":"Downloading astor-0.8.1-py2.py3-none-any.whl (27 kB)\n"}
+,{"stream_name":"stdout","time":74.028759181,"data":"Downloading cbor2-6.3.0-cp313-cp313-manylinux_2_28_x86_64.whl (473 kB)\n"}
+,{"stream_name":"stdout","time":74.067273769,"data":"Downloading ijson-3.6.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (150 kB)\n"}
+,{"stream_name":"stdout","time":74.096271761,"data":"Downloading loguru-0.8.0-py3-none-any.whl (69 kB)\n"}
+,{"stream_name":"stdout","time":74.12613643,"data":"Downloading msgspec-0.23.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (236 kB)\n"}
+,{"stream_name":"stdout","time":74.154415832,"data":"Downloading partial_json_parser-0.2.1.1.post7-py3-none-any.whl (10 kB)\n"}
+,{"stream_name":"stdout","time":74.183641257,"data":"Downloading pybase64-1.5.4-cp313-cp313-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl (51 kB)\n"}
+,{"stream_name":"stdout","time":74.213245009,"data":"Downloading setproctitle-1.3.8-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (33 kB)\n"}
+,{"stream_name":"stdout","time":74.250666262,"data":"Downloading torch_c_dlpack_ext-0.1.5-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (755 kB)\n"}
+,{"stream_name":"stdout","time":74.278005601,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 755.0/755.0 kB 20.1 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":86.839583726,"data":"Installing collected packages: z3-solver, supervisor, nvtx, nvidia-cusparselt-cu13, cuda-toolkit, triton, torchcodec, tokenspeed-triton, setuptools, setproctitle, rignore, PyNvVideoCodec, pycountry, pybase64, portalocker, partial-json-parser, outlines_core, opentelemetry-proto, opentelemetry-api, nvidia-nccl-cu13, nvidia-cuda-crt, nvidia-cublas, msgspec, loguru, llvmlite, llguidance, lark, ijson, hf-xet, fastar, detect-installer, cuda-tile, cuda-core, cbor2, astor, apache-tvm-ffi, agent-detector, opentelemetry-semantic-conventions, opentelemetry-exporter-otlp-proto-common, opentelemetry-exporter-http-transport, nvidia-cutlass-dsl-libs-core, nvidia-cudnn-cu13, numba, nccl4py, depyf, sse-starlette, rich-toolkit, pydantic-extra-types, prometheus-fastapi-instrumentator, oss-harmony, opentelemetry-sdk, nvidia-cutlass-dsl-libs-base, nccl-extensions, mcp-types, huggingface_hub, fastapi, anthropic, torch, opentelemetry-semantic-conventions-ai, opentelemetry-exporter-otlp-common, nvidia-cutlass-dsl-libs-cu13, nvidia-cutlass-dsl-libs-cu12, model-hosting-container-standards, mcp, fastsafetensors, fastapi-cloud-cli, fastapi-cli, torchvision, torchaudio, torch-c-dlpack-ext, opentelemetry-exporter-otlp-proto-http, opentelemetry-exporter-otlp-proto-grpc, nvidia-cutlass-dsl, mistral_common, instanttensor, humming-kernels, xgrammar, tokenspeed-mla, tilelang, quack-kernels, opentelemetry-exporter-otlp, compressed-tensors, nvidia-cudnn-frontend, flashinfer-python, vllm\n"}
+,{"stream_name":"stdout","time":87.737685268,"data":"  Attempting uninstall: nvtx\n"}
+,{"stream_name":"stdout","time":87.754764785,"data":"    Found existing installation: nvtx 0.2.16\n"}
+,{"stream_name":"stdout","time":87.761218028,"data":"    Uninstalling nvtx-0.2.16:\n"}
+,{"stream_name":"stdout","time":87.839990932,"data":"      Successfully uninstalled nvtx-0.2.16\n"}
+,{"stream_name":"stdout","time":87.874005803,"data":"  Attempting uninstall: nvidia-cusparselt-cu13\n"}
+,{"stream_name":"stdout","time":87.904397184,"data":"    Found existing installation: nvidia-cusparselt-cu13 0.8.0\n"}
+,{"stream_name":"stdout","time":87.913066936,"data":"    Uninstalling nvidia-cusparselt-cu13-0.8.0:\n"}
+,{"stream_name":"stdout","time":89.045182265,"data":"      Successfully uninstalled nvidia-cusparselt-cu13-0.8.0\n"}
+,{"stream_name":"stdout","time":89.73675755,"data":"  Attempting uninstall: cuda-toolkit\n"}
+,{"stream_name":"stdout","time":89.773310293,"data":"    Found existing installation: cuda-toolkit 13.0.2\n"}
+,{"stream_name":"stdout","time":89.776121387,"data":"    Uninstalling cuda-toolkit-13.0.2:\n"}
+,{"stream_name":"stdout","time":89.77963501,"data":"      Successfully uninstalled cuda-toolkit-13.0.2\n"}
+,{"stream_name":"stdout","time":89.795558871,"data":"  Attempting uninstall: triton\n"}
+,{"stream_name":"stdout","time":89.821363921,"data":"    Found existing installation: triton 3.6.0\n"}
+,{"stream_name":"stdout","time":89.871208149,"data":"    Uninstalling triton-3.6.0:\n"}
+,{"stream_name":"stdout","time":93.158646366,"data":"      Successfully uninstalled triton-3.6.0\n"}
+,{"stream_name":"stdout","time":97.806658983,"data":"  Attempting uninstall: torchcodec\n"}
+,{"stream_name":"stdout","time":97.838944879,"data":"    Found existing installation: torchcodec 0.11.0+cu130\n"}
+,{"stream_name":"stdout","time":97.852317677,"data":"    Uninstalling torchcodec-0.11.0+cu130:\n"}
+,{"stream_name":"stdout","time":97.964194643,"data":"      Successfully uninstalled torchcodec-0.11.0+cu130\n"}
+,{"stream_name":"stdout","time":100.08660751,"data":"  Attempting uninstall: setuptools\n"}
+,{"stream_name":"stdout","time":100.095605056,"data":"    Found existing installation: setuptools 81.0.0\n"}
+,{"stream_name":"stdout","time":100.233825233,"data":"    Uninstalling setuptools-81.0.0:\n"}
+,{"stream_name":"stdout","time":123.325470299,"data":"      Successfully uninstalled setuptools-81.0.0\n"}
+,{"stream_name":"stdout","time":124.896351423,"data":"  Attempting uninstall: opentelemetry-api\n"}
+,{"stream_name":"stdout","time":124.916608146,"data":"    Found existing installation: opentelemetry-api 1.42.1\n"}
+,{"stream_name":"stdout","time":124.923919176,"data":"    Uninstalling opentelemetry-api-1.42.1:\n"}
+,{"stream_name":"stdout","time":124.985272067,"data":"      Successfully uninstalled opentelemetry-api-1.42.1\n"}
+,{"stream_name":"stdout","time":125.058739027,"data":"  Attempting uninstall: nvidia-nccl-cu13\n"}
+,{"stream_name":"stdout","time":125.081835825,"data":"    Found existing installation: nvidia-nccl-cu13 2.28.9\n"}
+,{"stream_name":"stdout","time":125.086470193,"data":"    Uninstalling nvidia-nccl-cu13-2.28.9:\n"}
+,{"stream_name":"stdout","time":131.489581396,"data":"      Successfully uninstalled nvidia-nccl-cu13-2.28.9\n"}
+,{"stream_name":"stdout","time":133.03144466,"data":"  Attempting uninstall: nvidia-cuda-crt\n"}
+,{"stream_name":"stdout","time":133.050818879,"data":"    Found existing installation: nvidia-cuda-crt 13.4.92\n"}
+,{"stream_name":"stdout","time":133.054512045,"data":"    Uninstalling nvidia-cuda-crt-13.4.92:\n"}
+,{"stream_name":"stdout","time":133.085846103,"data":"      Successfully uninstalled nvidia-cuda-crt-13.4.92\n"}
+,{"stream_name":"stdout","time":133.144287698,"data":"  Attempting uninstall: nvidia-cublas\n"}
+,{"stream_name":"stdout","time":133.173331976,"data":"    Found existing installation: nvidia-cublas 13.1.0.3\n"}
+,{"stream_name":"stdout","time":133.179510291,"data":"    Uninstalling nvidia-cublas-13.1.0.3:\n"}
+,{"stream_name":"stdout","time":138.469410029,"data":"      Successfully uninstalled nvidia-cublas-13.1.0.3\n"}
+,{"stream_name":"stdout","time":140.577711144,"data":"  Attempting uninstall: llvmlite\n"}
+,{"stream_name":"stdout","time":140.600829315,"data":"    Found existing installation: llvmlite 0.44.0\n"}
+,{"stream_name":"stdout","time":140.606620576,"data":"    Uninstalling llvmlite-0.44.0:\n"}
+,{"stream_name":"stdout","time":141.222785107,"data":"      Successfully uninstalled llvmlite-0.44.0\n"}
+,{"stream_name":"stdout","time":144.081150132,"data":"  Attempting uninstall: lark\n"}
+,{"stream_name":"stdout","time":144.10817409,"data":"    Found existing installation: lark 1.3.1\n"}
+,{"stream_name":"stdout","time":144.115176161,"data":"    Uninstalling lark-1.3.1:\n"}
+,{"stream_name":"stdout","time":144.172299089,"data":"      Successfully uninstalled lark-1.3.1\n"}
+,{"stream_name":"stdout","time":144.322104076,"data":"  Attempting uninstall: hf-xet\n"}
+,{"stream_name":"stdout","time":144.357198076,"data":"    Found existing installation: hf-xet 1.7.0\n"}
+,{"stream_name":"stdout","time":144.360134693,"data":"    Uninstalling hf-xet-1.7.0:\n"}
+,{"stream_name":"stdout","time":144.424036303,"data":"      Successfully uninstalled hf-xet-1.7.0\n"}
+,{"stream_name":"stdout","time":144.829431038,"data":"  Attempting uninstall: cuda-core\n"}
+,{"stream_name":"stdout","time":144.858790177,"data":"    Found existing installation: cuda-core 0.7.0\n"}
+,{"stream_name":"stdout","time":144.869362071,"data":"    Uninstalling cuda-core-0.7.0:\n"}
+,{"stream_name":"stdout","time":145.509061372,"data":"      Successfully uninstalled cuda-core-0.7.0\n"}
+,{"stream_name":"stdout","time":146.039495287,"data":"  Attempting uninstall: opentelemetry-semantic-conventions\n"}
+,{"stream_name":"stdout","time":146.07199441,"data":"    Found existing installation: opentelemetry-semantic-conventions 0.63b1\n"}
+,{"stream_name":"stdout","time":146.083515722,"data":"    Uninstalling opentelemetry-semantic-conventions-0.63b1:\n"}
+,{"stream_name":"stdout","time":146.181904973,"data":"      Successfully uninstalled opentelemetry-semantic-conventions-0.63b1\n"}
+,{"stream_name":"stdout","time":148.890737729,"data":"  Attempting uninstall: nvidia-cudnn-cu13\n"}
+,{"stream_name":"stdout","time":148.926272661,"data":"    Found existing installation: nvidia-cudnn-cu13 9.19.0.56\n"}
+,{"stream_name":"stdout","time":148.92988119,"data":"    Uninstalling nvidia-cudnn-cu13-9.19.0.56:\n"}
+,{"stream_name":"stdout","time":159.62137579,"data":"      Successfully uninstalled nvidia-cudnn-cu13-9.19.0.56\n"}
+,{"stream_name":"stdout","time":166.589863842,"data":"  Attempting uninstall: numba\n"}
+,{"stream_name":"stdout","time":166.621073057,"data":"    Found existing installation: numba 0.61.2\n"}
+,{"stream_name":"stdout","time":166.671210278,"data":"    Uninstalling numba-0.61.2:\n"}
+,{"stream_name":"stdout","time":167.666169717,"data":"      Successfully uninstalled numba-0.61.2\n"}
+,{"stream_name":"stdout","time":172.191960284,"data":"  Attempting uninstall: opentelemetry-sdk\n"}
+,{"stream_name":"stdout","time":172.214786157,"data":"    Found existing installation: opentelemetry-sdk 1.42.1\n"}
+,{"stream_name":"stdout","time":172.225568806,"data":"    Uninstalling opentelemetry-sdk-1.42.1:\n"}
+,{"stream_name":"stdout","time":172.312195015,"data":"      Successfully uninstalled opentelemetry-sdk-1.42.1\n"}
+,{"stream_name":"stdout","time":174.08929418,"data":"  Attempting uninstall: huggingface_hub\n"}
+,{"stream_name":"stdout","time":174.12070129,"data":"    Found existing installation: huggingface_hub 1.33.0\n"}
+,{"stream_name":"stdout","time":174.13583088,"data":"    Uninstalling huggingface_hub-1.33.0:\n"}
+,{"stream_name":"stdout","time":174.34809914,"data":"      Successfully uninstalled huggingface_hub-1.33.0\n"}
+,{"stream_name":"stdout","time":174.854446955,"data":"  Attempting uninstall: fastapi\n"}
+,{"stream_name":"stdout","time":174.877003817,"data":"    Found existing installation: fastapi 0.141.1\n"}
+,{"stream_name":"stdout","time":174.884523634,"data":"    Uninstalling fastapi-0.141.1:\n"}
+,{"stream_name":"stdout","time":174.947907682,"data":"      Successfully uninstalled fastapi-0.141.1\n"}
+,{"stream_name":"stdout","time":177.796399015,"data":"  Attempting uninstall: torch\n"}
+,{"stream_name":"stdout","time":177.815076643,"data":"    Found existing installation: torch 2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":178.254897691,"data":"    Uninstalling torch-2.11.0+cu130:\n"}
+,{"stream_name":"stdout","time":196.157180597,"data":"      Successfully uninstalled torch-2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":223.782749564,"data":"  Attempting uninstall: torchvision\n"}
+,{"stream_name":"stdout","time":223.806776791,"data":"    Found existing installation: torchvision 0.26.0+cu130\n"}
+,{"stream_name":"stdout","time":223.821315296,"data":"    Uninstalling torchvision-0.26.0+cu130:\n"}
+,{"stream_name":"stdout","time":224.08616384,"data":"      Successfully uninstalled torchvision-0.26.0+cu130\n"}
+,{"stream_name":"stdout","time":224.654993405,"data":"  Attempting uninstall: torchaudio\n"}
+,{"stream_name":"stdout","time":224.678013587,"data":"    Found existing installation: torchaudio 2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":224.68709405,"data":"    Uninstalling torchaudio-2.11.0+cu130:\n"}
+,{"stream_name":"stdout","time":224.786908033,"data":"      Successfully uninstalled torchaudio-2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":285.598870831,"data":"\n"}
+,{"stream_name":"stderr","time":285.600174341,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":285.600200317,"data":"ydata-profiling 4.18.4 requires numba\u003c0.63,\u003e=0.60, but you have numba 0.65.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":285.600206047,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":285.600210117,"data":"numba-cuda 0.28.2 requires cuda-core\u003c1.0.0,\u003e=0.5.1, but you have cuda-core 1.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":285.600213977,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.8.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":285.600240003,"data":"cuml-cu13 26.6.0 requires numba\u003c0.65.0,\u003e=0.60.0, but you have numba 0.65.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":285.6002452,"data":"cudf-cu13 26.6.0 requires numba\u003c0.65.0,\u003e=0.60.0, but you have numba 0.65.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":285.600250175,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":285.600254874,"data":"google-adk 2.7.1 requires opentelemetry-api\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-api 1.46.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":285.600259689,"data":"google-adk 2.7.1 requires opentelemetry-sdk\u003c=1.42.1,\u003e=1.39, but you have opentelemetry-sdk 1.46.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":285.675923369,"data":"Successfully installed PyNvVideoCodec-3.0.0 agent-detector-2.0.0 anthropic-2.24.0 apache-tvm-ffi-0.1.11 astor-0.8.1 cbor2-6.3.0 compressed-tensors-0.20.1 cuda-core-1.3.1 cuda-tile-1.9.0 cuda-toolkit-13.0.3.0 depyf-0.20.0 detect-installer-0.2.1 fastapi-0.136.3 fastapi-cli-0.0.35 fastapi-cloud-cli-0.29.3 fastar-0.12.0 fastsafetensors-0.5.0 flashinfer-python-0.7.6.post1 hf-xet-1.8.2 huggingface_hub-2.8.0 humming-kernels-0.1.20 ijson-3.6.0 instanttensor-0.2.3 lark-1.2.2 llguidance-1.7.6 llvmlite-0.47.0 loguru-0.8.0 mcp-2.4.0 mcp-types-2.4.0 mistral_common-1.13.1 model-hosting-container-standards-0.1.17 msgspec-0.23.0 nccl-extensions-0.3.0 nccl4py-0.7.0 numba-0.65.0 nvidia-cublas-13.1.1.3 nvidia-cuda-crt-13.0.88 nvidia-cudnn-cu13-9.24.0.43 nvidia-cudnn-frontend-1.35.1 nvidia-cusparselt-cu13-0.8.1 nvidia-cutlass-dsl-4.8.0 nvidia-cutlass-dsl-libs-base-4.8.0 nvidia-cutlass-dsl-libs-core-4.8.0 nvidia-cutlass-dsl-libs-cu12-4.8.0 nvidia-cutlass-dsl-libs-cu13-4.8.0 nvidia-nccl-cu13-2.30.7 nvtx-0.2.15 opentelemetry-api-1.46.2 opentelemetry-exporter-http-transport-0.67b2 opentelemetry-exporter-otlp-1.46.2 opentelemetry-exporter-otlp-common-0.67b2 opentelemetry-exporter-otlp-proto-common-1.46.2 opentelemetry-exporter-otlp-proto-grpc-1.46.2 opentelemetry-exporter-otlp-proto-http-1.46.2 opentelemetry-proto-1.46.2 opentelemetry-sdk-1.46.2 opentelemetry-semantic-conventions-0.67b2 opentelemetry-semantic-conventions-ai-0.5.1 oss-harmony-0.0.12 outlines_core-0.2.14 partial-json-parser-0.2.1.1.post7 portalocker-4.5.0 prometheus-fastapi-instrumentator-8.1.1 pybase64-1.5.4 pycountry-26.2.16 pydantic-extra-types-2.11.1 quack-kernels-0.6.5 rich-toolkit-0.20.6 rignore-0.8.1 setproctitle-1.3.8 setuptools-80.10.2 sse-starlette-4.0.1 supervisor-4.3.0 tilelang-0.1.12 tokenspeed-mla-2.0.3 tokenspeed-triton-3.9.10.post20261216 torch-2.14.0 torch-c-dlpack-ext-0.1.5 torchaudio-2.11.1 torchcodec-1.0.0 torchvision-0.29.2 triton-3.8.0 vllm-0.35.0 xgrammar-0.2.9 z3-solver-4.15.4.0\n"}
+,{"stream_name":"stdout","time":286.282721338,"data":"=== install: exit 0 after 284.8s\n"}
+,{"stream_name":"stdout","time":286.282753785,"data":"\n"}
+,{"stream_name":"stdout","time":286.282758473,"data":"=== nvidia-smi: nvidia-smi\n"}
+,{"stream_name":"stdout","time":286.320029524,"data":"Tue Dec 22 03:22:28 2026       \n"}
+,{"stream_name":"stdout","time":286.3200593,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":286.320064483,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":286.320070117,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":286.320078117,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":286.320080861,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":286.320093684,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":286.320096528,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":286.351890117,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":286.351915755,"data":"| N/A   35C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":286.351921212,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":286.351936573,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":286.35194197,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":286.351950019,"data":"| N/A   37C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":286.351952786,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":286.35195537,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":286.352418465,"data":"\n"}
+,{"stream_name":"stdout","time":286.352426373,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":286.352430785,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":286.352434669,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":286.352438323,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":286.35244197,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":286.353984145,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":286.353995893,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":286.690938297,"data":"=== nvidia-smi: exit 0 after 0.4s\n"}
+,{"stream_name":"stdout","time":286.690970728,"data":"\n"}
+,{"stream_name":"stdout","time":286.690975416,"data":"=== swap: /usr/bin/python3 /kaggle/src/script.py --run\n"}
+,{"stream_name":"stdout","time":294.112370619,"data":"torch 2.14.0+cu130 (CUDA 13.0), Tesla T4\n"}
+,{"stream_name":"stderr","time":294.136514094,"data":"Cloning into '/tmp/tmpm3_1yk_f'...\n"}
+,{"stream_name":"stdout","time":294.895510211,"data":"commit 3d45bb8ced7e78be583f4f479b590317c67a6563; 64 baseline prompts\n"}
+,{"stream_name":"stdout","time":317.033925997,"data":"[1/3] c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=rmsnorm_fp16_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -fPIC -std=c++20 -c /root/.cache/torch_extensions/py313_cu130/rmsnorm_fp16_ext/main.cpp -o main.o \n"}
+,{"stream_name":"stdout","time":363.440078355,"data":"[2/3] /usr/local/cuda/bin/nvcc -MD -MF cuda.cuda.o.d -DTORCH_EXTENSION_NAME=rmsnorm_fp16_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_75,code=compute_75 -gencode=arch=compute_75,code=sm_75 --compiler-options '-fPIC' -O3 -std=c++20 -c /root/.cache/torch_extensions/py313_cu130/rmsnorm_fp16_ext/cuda.cu -o cuda.cuda.o \n"}
+,{"stream_name":"stdout","time":363.927650103,"data":"[3/3] c++ main.o cuda.cuda.o -shared -L/usr/local/lib/python3.13/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o rmsnorm_fp16_ext.so\n"}
+,{"stream_name":"stdout","time":392.38360344,"data":"vllm 0.35.0\n"}
+,{"stream_name":"stdout","time":392.760887695,"data":"(MainProcess pid=80) INFO 12-22 03:24:15 [startup.py:96] non-default args: {'dtype': 'float16', 'disable_log_stats': True, 'enforce_eager': True, 'renderer_num_workers': 1, 'model': 'Qwen/Qwen2.5-0.5B-Instruct'}\n"}
+,{"stream_name":"stderr","time":392.972759571,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":392.994664057,"data":"(MainProcess pid=80) WARNING 12-22 03:24:15 [arg_utils.py:2024] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.\n"}
+,{"stream_name":"stdout","time":411.600507049,"data":"(MainProcess pid=80) INFO 12-22 03:24:34 [model.py:788] Resolved architecture: Qwen2ForCausalLM\n"}
+,{"stream_name":"stdout","time":411.60099297,"data":"(MainProcess pid=80) WARNING 12-22 03:24:34 [model.py:2781] Casting torch.bfloat16 to torch.float16.\n"}
+,{"stream_name":"stdout","time":411.601144782,"data":"(MainProcess pid=80) INFO 12-22 03:24:34 [model.py:2434] Using max model len 32768\n"}
+,{"stream_name":"stdout","time":412.984749191,"data":"(MainProcess pid=80) INFO 12-22 03:24:35 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=8192.\n"}
+,{"stream_name":"stdout","time":413.329539707,"data":"(MainProcess pid=80) WARNING 12-22 03:24:35 [vllm.py:1912] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False\n"}
+,{"stream_name":"stdout","time":413.329729424,"data":"(MainProcess pid=80) WARNING 12-22 03:24:35 [vllm.py:1936] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.\n"}
+,{"stream_name":"stdout","time":413.330364438,"data":"(MainProcess pid=80) INFO 12-22 03:24:35 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])\n"}
+,{"stream_name":"stdout","time":413.330589791,"data":"(MainProcess pid=80) INFO 12-22 03:24:35 [vllm.py:2125] Cudagraph is disabled under eager mode\n"}
+,{"stream_name":"stdout","time":413.331160613,"data":"(MainProcess pid=80) INFO 12-22 03:24:35 [compilation.py:446] Enabled custom fusions: norm_quant, act_quant\n"}
+,{"stream_name":"stderr","time":413.596253544,"data":"\rFetching 9 files:   0%|          | 0/9 [00:00\u003c?, ?it/s]\rFetching 9 files:  33%|███▎      | 3/9 [00:00\u003c00:00, 26.16it/s]\rFetching 9 files: 100%|██████████| 9/9 [00:00\u003c00:00, 42.55it/s]\n"}
+,{"stream_name":"stdout","time":417.065622305,"data":"(MainProcess pid=80) INFO 12-22 03:24:39 [core.py:156] Initializing a V1 LLM engine (v0.35.0) with config: model='Qwen/Qwen2.5-0.5B-Instruct', speculative_config=None, tokenizer='Qwen/Qwen2.5-0.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.float16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen2.5-0.5B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': \u003cCompilationMode.NONE: 0\u003e, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': \u003cCUDAGraphMode.NONE: 0\u003e, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': \u003cDynamicShapesType.BACKED: 'backed'\u003e, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native']), enable_flashinfer_autotune=True, enable_flashinfer_mm_encoder_autotune=False, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', step5_attention_backend='native', sparse_indexer_topk_backend='auto', flashinfer_sparse_mla_kernel='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable', b12x_moe_uncompressed_scales=False)\n"}
+,{"stream_name":"stdout","time":417.304876434,"data":"(MainProcess pid=80) INFO 12-22 03:24:39 [parallel_state.py:1981] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_019ca1de316140dd82665e8710659636 backend=nccl\n"}
+,{"stream_name":"stdout","time":417.759031083,"data":"(MainProcess pid=80) INFO 12-22 03:24:40 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A\n"}
+,{"stream_name":"stdout","time":418.637275453,"data":"(MainProcess pid=80) INFO 12-22 03:24:41 [cuda.py:240] NVIDIA Confidential Computing not detected via NVML\n"}
+,{"stream_name":"stdout","time":418.668417924,"data":"(MainProcess pid=80) INFO 12-22 03:24:41 [model_runner.py:421] Loading model from scratch...\n"}
+,{"stream_name":"stdout","time":418.707546712,"data":"(MainProcess pid=80) INFO 12-22 03:24:41 [base.py:189] Using Transformers modeling backend.\n"}
+,{"stream_name":"stdout","time":419.213089769,"data":"(MainProcess pid=80) INFO 12-22 03:24:41 [base.py:789] Fused: q_proj + k_proj + v_proj (self_attn: Qwen2Attention) -\u003e qkv_proj (QKVParallelLinear)\n"}
+,{"stream_name":"stdout","time":419.213190144,"data":"(MainProcess pid=80) INFO 12-22 03:24:41 [base.py:789] Found: self_attn (Qwen2Attention) -\u003e attention interface\n"}
+,{"stream_name":"stdout","time":419.214450777,"data":"(MainProcess pid=80) INFO 12-22 03:24:41 [base.py:789] Fused: gate_proj + up_proj (mlp: Qwen2MLP) -\u003e gate_up_proj (MergedColumnParallelLinear)\n"}
+,{"stream_name":"stdout","time":419.214906451,"data":"(MainProcess pid=80) INFO 12-22 03:24:41 [base.py:789] Fused: input_layernorm (Qwen2RMSNorm) -\u003e RMSNorm (CustomOp)\n"}
+,{"stream_name":"stdout","time":419.215313298,"data":"(MainProcess pid=80) INFO 12-22 03:24:41 [base.py:789] Fused: post_attention_layernorm (Qwen2RMSNorm) -\u003e RMSNorm (CustomOp)\n"}
+,{"stream_name":"stdout","time":419.259235435,"data":"(MainProcess pid=80) INFO 12-22 03:24:41 [base.py:789] Fused: norm (Qwen2RMSNorm) -\u003e RMSNorm (CustomOp)\n"}
+,{"stream_name":"stdout","time":419.264413036,"data":"(MainProcess pid=80) WARNING 12-22 03:24:41 [fa_utils.py:190] FlashAttention 2 is not supported (FA2 is only supported on devices with compute capability \u003e= 8); it will not be used.\n"}
+,{"stream_name":"stdout","time":420.234345877,"data":"(MainProcess pid=80) INFO 12-22 03:24:42 [base_loader.py:149] Initializing model took 1.564889 seconds\n"}
+,{"stream_name":"stdout","time":427.050276416,"data":"(MainProcess pid=80) INFO 12-22 03:24:49 [weight_utils.py:505] Time spent downloading weights for Qwen/Qwen2.5-0.5B-Instruct: 6.543108 seconds\n"}
+,{"stream_name":"stdout","time":427.054388363,"data":"(MainProcess pid=80) INFO 12-22 03:24:49 [weight_utils.py:1090] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 0.92 GiB. Available RAM: 6.15 GiB.\n"}
+,{"stream_name":"stdout","time":427.054449196,"data":"(MainProcess pid=80) INFO 12-22 03:24:49 [weight_utils.py:1113] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.\n"}
+,{"stream_name":"stderr","time":427.05508496,"data":"\rLoading safetensors checkpoint shards:   0% Completed | 0/1 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":427.05821758,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.embed_tokens.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.306843245,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.0.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.307512399,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.0.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.325128094,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.0.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.326384183,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.0.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.329755037,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.1.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.330252548,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.1.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.344674135,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.1.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.345945973,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.1.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.349296506,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.10.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.349818336,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.10.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.364401916,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.10.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.365621757,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.10.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.369214475,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.11.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.369743407,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.11.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.384155306,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.11.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.385419746,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.11.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.388846614,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.12.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.389326189,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.12.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.403591593,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.12.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.404723629,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.12.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.408030203,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.13.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.408483087,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.13.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.423072848,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.13.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.424252592,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.13.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.427678669,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.14.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.428189246,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.14.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.442274762,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.14.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.443392046,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.14.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.446587635,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.15.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.447066775,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.15.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.461076842,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.15.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.462293617,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.15.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.465547126,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.16.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.466016535,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.16.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.480217728,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.16.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.481441148,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.16.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.484750681,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.17.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.485232371,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.17.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.499096523,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.17.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.500366775,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.17.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.503787092,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.18.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.50427378,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.18.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.518407233,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.18.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.519598739,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.18.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.522943235,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.19.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.523370628,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.19.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.536954716,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.19.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.538116223,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.19.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.541485943,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.2.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.541981432,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.2.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.555665798,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.2.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.556824061,"data":"(MainProcess pid=80) WARNING 12-22 03:24:49 [utils.py:344] Attempted to load weight model.layers.2.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.560325078,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.20.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.560792933,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.20.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.57518296,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.20.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.576341263,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.20.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.579731453,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.21.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.58015206,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.21.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.594644819,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.21.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.595751402,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.21.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.59917338,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.22.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.599642371,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.22.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.614435223,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.22.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.61564045,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.22.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.619059729,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.23.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.619509543,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.23.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.634469387,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.23.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.635626221,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.23.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.639091712,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.3.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.63953814,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.3.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.65439394,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.3.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.655568812,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.3.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.659074886,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.4.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.659521744,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.4.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.674396416,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.4.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.675613712,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.4.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.679089141,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.5.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.679547794,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.5.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.694153406,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.5.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.695389656,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.5.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.698968658,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.6.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.699443186,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.6.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.714149924,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.6.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.715357445,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.6.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.718894254,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.7.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.719358608,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.7.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.734206557,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.7.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.735404863,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.7.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.738920877,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.8.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.739398892,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.8.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.753506047,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.8.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.7546651,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.8.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.758244375,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.9.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.758747039,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.9.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.77320679,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.9.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.774418008,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.layers.9.self_attn.o_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stdout","time":427.777748808,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [utils.py:344] Attempted to load weight model.norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16\n"}
+,{"stream_name":"stderr","time":427.778186858,"data":"\rLoading safetensors checkpoint shards: 100% Completed | 1/1 [00:00\u003c00:00,  1.38it/s]\n"}
+,{"stream_name":"stderr","time":427.778389097,"data":"\rLoading safetensors checkpoint shards: 100% Completed | 1/1 [00:00\u003c00:00,  1.38it/s]\n"}
+,{"stream_name":"stderr","time":427.778395106,"data":"\n"}
+,{"stream_name":"stdout","time":427.784451274,"data":"(MainProcess pid=80) INFO 12-22 03:24:50 [default_loader.py:572] Loading weights took 0.73 seconds\n"}
+,{"stream_name":"stdout","time":427.882589766,"data":"(MainProcess pid=80) INFO 12-22 03:24:50 [utils.py:415] Backends selected for TransformersForCausalLM (Qwen/Qwen2.5-0.5B-Instruct):\r\n"}
+,{"stream_name":"stdout","time":427.882622784,"data":"(MainProcess pid=80) INFO 12-22 03:24:50 [utils.py:415]   layer     | count | backend                 | modules\r\n"}
+,{"stream_name":"stdout","time":427.882637773,"data":"(MainProcess pid=80) INFO 12-22 03:24:50 [utils.py:415]   attention |    24 | TRITON_ATTN             | model.layers.[0-23].self_attn.attn\r\n"}
+,{"stream_name":"stdout","time":427.882642458,"data":"(MainProcess pid=80) INFO 12-22 03:24:50 [utils.py:415]   linear    |    98 | unquantized [w=float16] | model.embed_tokens, model.layers.[0-23].self_attn.{o_proj,qkv_proj}, model.layers.[0-23].mlp.{down_proj,gate_up_proj}, lm_head\n"}
+,{"stream_name":"stdout","time":427.94275028,"data":"(MainProcess pid=80) INFO 12-22 03:24:50 [model_runner.py:461] Model loading took 0.92 GiB memory and 9.274968 seconds\n"}
+,{"stream_name":"stdout","time":428.028495291,"data":"(MainProcess pid=80) WARNING 12-22 03:24:50 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: unsupported compute capability 7.5; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.\n"}
+,{"stream_name":"stdout","time":428.028747327,"data":"(MainProcess pid=80) INFO 12-22 03:24:50 [torch_utils.py:302] Reducing Torch threads from 2 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.\n"}
+,{"stream_name":"stdout","time":428.039099852,"data":"(MainProcess pid=80) INFO 12-22 03:24:50 [utils.py:428] Using LBNHC KV cache layout.\n"}
+,{"stream_name":"stdout","time":440.145074478,"data":"(MainProcess pid=80) INFO 12-22 03:25:02 [gpu_worker.py:866] Available KV cache memory: 13.13 GiB\n"}
+,{"stream_name":"stdout","time":461.85297268,"data":"(MainProcess pid=80) INFO 12-22 03:25:24 [gpu_worker.py:1237] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (1.0, 14.56 GiB). Actual usage is 1.17 GiB for consumed memory (weights + non-torch), 0.26 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=13945729536` (12.99 GiB) to fit into requested memory, or `--kv-cache-memory=13785428480` (12.84 GiB) to fully utilize gpu memory. Current kv cache memory in use is 13.13 GiB.\n"}
+,{"stream_name":"stdout","time":462.582963025,"data":"(MainProcess pid=80) INFO 12-22 03:25:25 [extensible_kv_cache.py:710] Memory after warmup: 13.09 GiB free, 0.14 GiB committed to the KV cache, 0.6 GiB kept for transient activations (0.31 GiB allocated at peak, 0.6 GiB of torch reservation growth); 15872 KV cache blocks (11.62 GiB) fit within the requested 14.56 GiB. Torch may reserve up to 2.29 GiB.\n"}
+,{"stream_name":"stdout","time":462.58463552,"data":"(MainProcess pid=80) INFO 12-22 03:25:25 [kv_cache_utils.py:1218] GPU KV cache size: 1,015,808 tokens, Maximum concurrency for 32,768 tokens per request: 31.00x\n"}
+,{"stream_name":"stdout","time":462.590828893,"data":"(MainProcess pid=80) INFO 12-22 03:25:25 [extensible_kv_cache.py:546] Extended KV cache to 15872 blocks (11.62 GiB).\n"}
+,{"stream_name":"stdout","time":462.59273869,"data":"(MainProcess pid=80) INFO 12-22 03:25:25 [core.py:452] init engine (profile, create kv cache, warmup model) took 34.56 s\n"}
+,{"stream_name":"stdout","time":463.015933392,"data":"(MainProcess pid=80) INFO 12-22 03:25:25 [hf.py:762] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.\n"}
+,{"stream_name":"stdout","time":468.08253283,"data":"\n"}
+,{"stream_name":"stdout","time":468.082589245,"data":"step 1: calls while generating 128 tokens for 4 prompts\n"}
+,{"stream_name":"stdout","time":468.082594031,"data":"  rms_norm             native       0\n"}
+,{"stream_name":"stdout","time":468.082596825,"data":"  rms_norm             aiter        0\n"}
+,{"stream_name":"stdout","time":468.082599484,"data":"  rms_norm             oink         0\n"}
+,{"stream_name":"stdout","time":468.082602149,"data":"  rms_norm             vllm_c       6272\n"}
+,{"stream_name":"stdout","time":468.082604769,"data":"  fused_add_rms_norm   native       0\n"}
+,{"stream_name":"stdout","time":468.082610459,"data":"  fused_add_rms_norm   aiter        0\n"}
+,{"stream_name":"stdout","time":468.082613161,"data":"  fused_add_rms_norm   oink         0\n"}
+,{"stream_name":"stdout","time":468.082615735,"data":"  fused_add_rms_norm   vllm_c       0\n"}
+,{"stream_name":"stdout","time":468.082618391,"data":"stock rms_norm priority: ['vllm_c', 'native']\n"}
+,{"stream_name":"stdout","time":468.083073807,"data":"route 'priority' was refused:\n"}
+,{"stream_name":"stderr","time":468.083484515,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":468.084471555,"data":"  File \"/kaggle/src/script.py\", line 162, in install\n"}
+,{"stream_name":"stderr","time":468.084483648,"data":"    self.op.register_impl(MY_IMPL, supports_args=supports_args, supported=True)(my_rms_norm)\n"}
+,{"stream_name":"stderr","time":468.084488889,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":468.084493664,"data":"  File \"/usr/local/lib/python3.13/dist-packages/vllm/ir/op.py\", line 290, in _register_impl\n"}
+,{"stream_name":"stderr","time":468.084497841,"data":"    impl = IrOpImpl(\n"}
+,{"stream_name":"stderr","time":468.084515837,"data":"        self,\n"}
+,{"stream_name":"stderr","time":468.084520397,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":468.084524771,"data":"        functional_impl=functional_impl,\n"}
+,{"stream_name":"stderr","time":468.084528989,"data":"    )\n"}
+,{"stream_name":"stderr","time":468.084532983,"data":"  File \"/usr/local/lib/python3.13/dist-packages/vllm/ir/op.py\", line 567, in __init__\n"}
+,{"stream_name":"stderr","time":468.084537149,"data":"    schema = infer_schema(impl_fn, mutates_args=[])\n"}
+,{"stream_name":"stderr","time":468.084541444,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/_library/infer_schema.py\", line 156, in infer_schema\n"}
+,{"stream_name":"stderr","time":468.084546069,"data":"    error_fn(f\"Parameter {name} must have a type annotation.\")\n"}
+,{"stream_name":"stderr","time":468.084550397,"data":"    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":468.084584323,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/_library/infer_schema.py\", line 90, in error_fn\n"}
+,{"stream_name":"stderr","time":468.084587709,"data":"    raise ValueError(f\"infer_schema(func): {what} Got func with signature {sig})\")\n"}
+,{"stream_name":"stderr","time":468.084590419,"data":"ValueError: infer_schema(func): Parameter x must have a type annotation. Got func with signature (x, weight, epsilon, variance_size=None))\n"}
+,{"stream_name":"stdout","time":468.166929228,"data":"route 'overwrite' check: {'mine': 98, 'stock': 0}\n"}
+,{"stream_name":"stdout","time":468.166956138,"data":"\n"}
+,{"stream_name":"stdout","time":468.166973569,"data":"step 2: swapped in by route 'overwrite'\n"}
+,{"stream_name":"stdout","time":468.236031499,"data":"\n"}
+,{"stream_name":"stdout","time":468.236063153,"data":"step 4: microbenchmark, hidden = 896, us per call (median of 10 loops of 200)\n"}
+,{"stream_name":"stdout","time":468.236069598,"data":"  tokens=    1 stock median   17.460  min   16.527  max   19.343  (max |mine - stock| = 3.906e-03)\n"}
+,{"stream_name":"stdout","time":468.261547101,"data":"  tokens=    1 mine  median   11.283  min   10.715  max   11.879  (max |mine - stock| = 3.906e-03)\n"}
+,{"stream_name":"stdout","time":468.301965509,"data":"  tokens=    8 stock median   17.730  min   16.772  max   20.231  (max |mine - stock| = 3.906e-03)\n"}
+,{"stream_name":"stdout","time":468.327920132,"data":"  tokens=    8 mine  median   11.406  min   11.060  max   13.129  (max |mine - stock| = 3.906e-03)\n"}
+,{"stream_name":"stdout","time":468.370335528,"data":"  tokens=   64 stock median   18.118  min   17.411  max   24.984  (max |mine - stock| = 3.906e-03)\n"}
+,{"stream_name":"stdout","time":468.398210882,"data":"  tokens=   64 mine  median   11.889  min   11.258  max   14.240  (max |mine - stock| = 3.906e-03)\n"}
+,{"stream_name":"stdout","time":468.440060876,"data":"  tokens= 1024 stock median   18.401  min   18.214  max   18.885  (max |mine - stock| = 3.906e-03)\n"}
+,{"stream_name":"stdout","time":468.476945595,"data":"  tokens= 1024 mine  median   16.529  min   16.510  max   16.593  (max |mine - stock| = 3.906e-03)\n"}
+,{"stream_name":"stdout","time":480.241560502,"data":"\n"}
+,{"stream_name":"stdout","time":480.241600756,"data":"step 5: 64 prompts x 128 new tokens per round\n"}
+,{"stream_name":"stdout","time":480.241605786,"data":"  round 1 stock     1500.9 tokens/s   kernel calls 0, stock-path calls 6272\n"}
+,{"stream_name":"stdout","time":485.814883801,"data":"  round 2 mine      1469.9 tokens/s   kernel calls 6272, stock-path calls 0\n"}
+,{"stream_name":"stdout","time":491.439217343,"data":"  round 3 stock     1456.6 tokens/s   kernel calls 0, stock-path calls 6272\n"}
+,{"stream_name":"stdout","time":497.027385666,"data":"  round 4 mine      1466.0 tokens/s   kernel calls 6272, stock-path calls 0\n"}
+,{"stream_name":"stdout","time":502.6519146,"data":"  round 5 stock     1456.6 tokens/s   kernel calls 0, stock-path calls 6272\n"}
+,{"stream_name":"stdout","time":508.117112772,"data":"  round 6 mine      1499.0 tokens/s   kernel calls 6272, stock-path calls 0\n"}
+,{"stream_name":"stdout","time":513.580922403,"data":"  round 7 no_impl   1499.4 tokens/s   kernel calls 0, stock-path calls 0\n"}
+,{"stream_name":"stdout","time":513.601729409,"data":"\n"}
+,{"stream_name":"stdout","time":513.601749739,"data":"vllm 0.35.0, torch 2.14.0+cu130 (CUDA 13.0), Tesla T4\n"}
+,{"stream_name":"stdout","time":513.601755271,"data":"repo commit 3d45bb8ced7e78be583f4f479b590317c67a6563\n"}
+,{"stream_name":"stdout","time":513.601760435,"data":"model Qwen/Qwen2.5-0.5B-Instruct, float16, enforce_eager=True, VLLM_ENABLE_V1_MULTIPROCESSING=0\n"}
+,{"stream_name":"stdout","time":513.601777099,"data":"\n"}
+,{"stream_name":"stdout","time":513.601780879,"data":"step 1, calls for 4 prompts x 128 tokens:\n"}
+,{"stream_name":"stdout","time":513.601784681,"data":"  rms_norm / native: 0\n"}
+,{"stream_name":"stdout","time":513.601788358,"data":"  rms_norm / aiter: 0\n"}
+,{"stream_name":"stdout","time":513.601791923,"data":"  rms_norm / oink: 0\n"}
+,{"stream_name":"stdout","time":513.601795737,"data":"  rms_norm / vllm_c: 6272\n"}
+,{"stream_name":"stdout","time":513.601799791,"data":"  fused_add_rms_norm / native: 0\n"}
+,{"stream_name":"stdout","time":513.601803483,"data":"  fused_add_rms_norm / aiter: 0\n"}
+,{"stream_name":"stdout","time":513.601807457,"data":"  fused_add_rms_norm / oink: 0\n"}
+,{"stream_name":"stdout","time":513.601811662,"data":"  fused_add_rms_norm / vllm_c: 0\n"}
+,{"stream_name":"stdout","time":513.601815526,"data":"\n"}
+,{"stream_name":"stdout","time":513.601819377,"data":"step 2, swap route: overwrite (overwrote ir.ops.rms_norm.impls['vllm_c'].impl_fn)\n"}
+,{"stream_name":"stdout","time":513.601823268,"data":"\n"}
+,{"stream_name":"stdout","time":513.601826805,"data":"step 4, microbenchmark at hidden 896, us per call, median (min-max) of 10 loops of 200:\n"}
+,{"stream_name":"stdout","time":513.601830725,"data":"  tokens     1 stock 17.460 (16.527-19.343), max |mine - stock| 3.906e-03\n"}
+,{"stream_name":"stdout","time":513.601834526,"data":"  tokens     1 mine  11.283 (10.715-11.879), max |mine - stock| 3.906e-03\n"}
+,{"stream_name":"stdout","time":513.601838441,"data":"  tokens     8 stock 17.730 (16.772-20.231), max |mine - stock| 3.906e-03\n"}
+,{"stream_name":"stdout","time":513.601842215,"data":"  tokens     8 mine  11.406 (11.060-13.129), max |mine - stock| 3.906e-03\n"}
+,{"stream_name":"stdout","time":513.601845991,"data":"  tokens    64 stock 18.118 (17.411-24.984), max |mine - stock| 3.906e-03\n"}
+,{"stream_name":"stdout","time":513.60184974,"data":"  tokens    64 mine  11.889 (11.258-14.240), max |mine - stock| 3.906e-03\n"}
+,{"stream_name":"stdout","time":513.601853605,"data":"  tokens  1024 stock 18.401 (18.214-18.885), max |mine - stock| 3.906e-03\n"}
+,{"stream_name":"stdout","time":513.601857381,"data":"  tokens  1024 mine  16.529 (16.510-16.593), max |mine - stock| 3.906e-03\n"}
+,{"stream_name":"stdout","time":513.601861136,"data":"\n"}
+,{"stream_name":"stdout","time":513.601864719,"data":"step 5, end to end, 64 prompts x 128 tokens, tokens/s:\n"}
+,{"stream_name":"stdout","time":513.601868511,"data":"  round 1 stock   1500.9  (kernel calls 0, stock-path calls 6272)\n"}
+,{"stream_name":"stdout","time":513.601872216,"data":"  round 2 mine    1469.9  (kernel calls 6272, stock-path calls 0)\n"}
+,{"stream_name":"stdout","time":513.601875937,"data":"  round 3 stock   1456.6  (kernel calls 0, stock-path calls 6272)\n"}
+,{"stream_name":"stdout","time":513.601879848,"data":"  round 4 mine    1466.0  (kernel calls 6272, stock-path calls 0)\n"}
+,{"stream_name":"stdout","time":513.601883479,"data":"  round 5 stock   1456.6  (kernel calls 0, stock-path calls 6272)\n"}
+,{"stream_name":"stdout","time":513.601887164,"data":"  round 6 mine    1499.0  (kernel calls 6272, stock-path calls 0)\n"}
+,{"stream_name":"stdout","time":513.601902375,"data":"  round 7 no_impl 1499.4  (kernel calls 0, stock-path calls 0)\n"}
+,{"stream_name":"stdout","time":513.601905834,"data":"  median stock 1456.6, median mine 1469.9, mine/stock 1.0091\n"}
+,{"stream_name":"stdout","time":513.601909405,"data":"  no_impl 1499.4 vs median stock 1456.6: ratio 1.0294\n"}
+,{"stream_name":"stdout","time":513.601912941,"data":"\n"}
+,{"stream_name":"stdout","time":513.60191633,"data":"step 6, generated text (first stock round vs first mine round):\n"}
+,{"stream_name":"stdout","time":513.601924828,"data":"  mine vs stock: 51/64 identical; differ at prompt 0 (token 107), prompt 6 (token 90), prompt 8 (token 51), prompt 15 (token 3), prompt 24 (token 93), prompt 25 (token 68), prompt 30 (token 45), prompt 44 (token 10), prompt 45 (token 5), prompt 51 (token 104) and 3 more (see text_compare.csv)\n"}
+,{"stream_name":"stdout","time":513.601929318,"data":"  mine vs baseline file: 51/64 identical; differ at prompt 0 (token 107), prompt 6 (token 90), prompt 8 (token 51), prompt 15 (token 3), prompt 24 (token 93), prompt 25 (token 68), prompt 30 (token 45), prompt 44 (token 10), prompt 45 (token 5), prompt 51 (token 104) and 3 more (see text_compare.csv)\n"}
+,{"stream_name":"stdout","time":513.601933679,"data":"  stock vs baseline file: 64/64 identical\n"}
+,{"stream_name":"stdout","time":513.601937121,"data":"  stock rounds identical to each other: yes\n"}
+,{"stream_name":"stdout","time":513.60194064,"data":"  mine rounds identical to each other: yes\n"}
+,{"stream_name":"stdout","time":513.601944171,"data":"  no_impl round identical to stock: yes\n"}
+,{"stream_name":"stdout","time":513.601947761,"data":"  (positions vs the baseline file come from re-tokenizing text)\n"}
+,{"stream_name":"stdout","time":518.802110628,"data":"=== swap: exit 0 after 232.1s\n"}
+,{"stream_name":"stderr","time":520.892717692,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":520.892743137,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":521.121494235,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":521.121532818,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":522.129875613,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":523.228660135,"data":"[NbConvertApp] Writing 377008 bytes to __results__.html\n"}
+]

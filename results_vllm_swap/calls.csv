@@ -1,0 +1,9 @@
+op,impl,calls
+rms_norm,native,0
+rms_norm,aiter,0
+rms_norm,oink,0
+rms_norm,vllm_c,6272
+fused_add_rms_norm,native,0
+fused_add_rms_norm,aiter,0
+fused_add_rms_norm,oink,0
+fused_add_rms_norm,vllm_c,0

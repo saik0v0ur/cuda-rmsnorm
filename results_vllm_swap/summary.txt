@@ -1,0 +1,45 @@
+vllm 0.35.0, torch 2.14.0+cu130 (CUDA 13.0), Tesla T4
+repo commit 3d45bb8ced7e78be583f4f479b590317c67a6563
+model Qwen/Qwen2.5-0.5B-Instruct, float16, enforce_eager=True, VLLM_ENABLE_V1_MULTIPROCESSING=0
+
+step 1, calls for 4 prompts x 128 tokens:
+  rms_norm / native: 0
+  rms_norm / aiter: 0
+  rms_norm / oink: 0
+  rms_norm / vllm_c: 6272
+  fused_add_rms_norm / native: 0
+  fused_add_rms_norm / aiter: 0
+  fused_add_rms_norm / oink: 0
+  fused_add_rms_norm / vllm_c: 0
+
+step 2, swap route: overwrite (overwrote ir.ops.rms_norm.impls['vllm_c'].impl_fn)
+
+step 4, microbenchmark at hidden 896, us per call, median (min-max) of 10 loops of 200:
+  tokens     1 stock 17.460 (16.527-19.343), max |mine - stock| 3.906e-03
+  tokens     1 mine  11.283 (10.715-11.879), max |mine - stock| 3.906e-03
+  tokens     8 stock 17.730 (16.772-20.231), max |mine - stock| 3.906e-03
+  tokens     8 mine  11.406 (11.060-13.129), max |mine - stock| 3.906e-03
+  tokens    64 stock 18.118 (17.411-24.984), max |mine - stock| 3.906e-03
+  tokens    64 mine  11.889 (11.258-14.240), max |mine - stock| 3.906e-03
+  tokens  1024 stock 18.401 (18.214-18.885), max |mine - stock| 3.906e-03
+  tokens  1024 mine  16.529 (16.510-16.593), max |mine - stock| 3.906e-03
+
+step 5, end to end, 64 prompts x 128 tokens, tokens/s:
+  round 1 stock   1500.9  (kernel calls 0, stock-path calls 6272)
+  round 2 mine    1469.9  (kernel calls 6272, stock-path calls 0)
+  round 3 stock   1456.6  (kernel calls 0, stock-path calls 6272)
+  round 4 mine    1466.0  (kernel calls 6272, stock-path calls 0)
+  round 5 stock   1456.6  (kernel calls 0, stock-path calls 6272)
+  round 6 mine    1499.0  (kernel calls 6272, stock-path calls 0)
+  round 7 no_impl 1499.4  (kernel calls 0, stock-path calls 0)
+  median stock 1456.6, median mine 1469.9, mine/stock 1.0091
+  no_impl 1499.4 vs median stock 1456.6: ratio 1.0294
+
+step 6, generated text (first stock round vs first mine round):
+  mine vs stock: 51/64 identical; differ at prompt 0 (token 107), prompt 6 (token 90), prompt 8 (token 51), prompt 15 (token 3), prompt 24 (token 93), prompt 25 (token 68), prompt 30 (token 45), prompt 44 (token 10), prompt 45 (token 5), prompt 51 (token 104) and 3 more (see text_compare.csv)
+  mine vs baseline file: 51/64 identical; differ at prompt 0 (token 107), prompt 6 (token 90), prompt 8 (token 51), prompt 15 (token 3), prompt 24 (token 93), prompt 25 (token 68), prompt 30 (token 45), prompt 44 (token 10), prompt 45 (token 5), prompt 51 (token 104) and 3 more (see text_compare.csv)
+  stock vs baseline file: 64/64 identical
+  stock rounds identical to each other: yes
+  mine rounds identical to each other: yes
+  no_impl round identical to stock: yes
+  (positions vs the baseline file come from re-tokenizing text)
