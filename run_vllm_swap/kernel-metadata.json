@@ -1,7 +1,7 @@
 {
   "id": "supersmartforce/cuda-rmsnorm-vllm-swap",
   "title": "cuda-rmsnorm-vllm-swap",
-  "code_file": "../swap.py",
+  "code_file": "swap.py",
   "language": "python",
   "kernel_type": "script",
   "is_private": true,
