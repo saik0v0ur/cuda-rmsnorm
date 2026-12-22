@@ -1,0 +1,30 @@
+[{"stream_name":"stdout","time":17.668578818,"data":"gpu: Tesla T4\n"}
+,{"stream_name":"stdout","time":17.668644624,"data":"torch 2.11.0+cu130 (CUDA 13.0)\n"}
+,{"stream_name":"stderr","time":17.804748472,"data":"Cloning into '/tmp/tmpkomofbq8'...\n"}
+,{"stream_name":"stdout","time":18.928996552,"data":"commit: a498db848dec8ee7f57a122b46ff36af76e88512\n"}
+,{"stream_name":"stdout","time":43.122969495,"data":"[1/3] c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=rmsnorm_fp16_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -fPIC -std=c++17 -c /root/.cache/torch_extensions/py313_cu130/rmsnorm_fp16_ext/main.cpp -o main.o \n"}
+,{"stream_name":"stdout","time":82.732896664,"data":"[2/3] /usr/local/cuda/bin/nvcc -MD -MF cuda.cuda.o.d -DTORCH_EXTENSION_NAME=rmsnorm_fp16_ext -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_75,code=compute_75 -gencode=arch=compute_75,code=sm_75 --compiler-options '-fPIC' -O3 -std=c++17 -c /root/.cache/torch_extensions/py313_cu130/rmsnorm_fp16_ext/cuda.cu -o cuda.cuda.o \n"}
+,{"stream_name":"stdout","time":83.209620113,"data":"[3/3] c++ main.o cuda.cuda.o -shared -L/usr/local/lib/python3.13/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o rmsnorm_fp16_ext.so\n"}
+,{"stream_name":"stdout","time":84.248045297,"data":"1,896,vec8,True,0.000e+00,0,26.11,113.02,4.33\n"}
+,{"stream_name":"stdout","time":84.25966606,"data":"8,896,vec8,True,0.000e+00,0,26.51,114.50,4.32\n"}
+,{"stream_name":"stdout","time":84.270715455,"data":"64,896,vec8,True,0.000e+00,0,25.41,110.86,4.36\n"}
+,{"stream_name":"stdout","time":84.286924634,"data":"1024,896,vec8,True,1.953e-03,0,27.90,187.57,6.72\n"}
+,{"stream_name":"stdout","time":84.298022952,"data":"1,2048,vec8,True,0.000e+00,0,25.58,110.24,4.31\n"}
+,{"stream_name":"stdout","time":84.309154676,"data":"8,2048,vec8,True,0.000e+00,0,25.26,113.62,4.50\n"}
+,{"stream_name":"stdout","time":84.32087443,"data":"64,2048,vec8,True,0.000e+00,0,26.83,112.64,4.20\n"}
+,{"stream_name":"stdout","time":84.353114443,"data":"1024,2048,vec8,True,1.953e-03,0,52.10,416.05,7.99\n"}
+,{"stream_name":"stdout","time":84.364771817,"data":"1,4096,vec8,True,0.000e+00,0,28.64,114.77,4.01\n"}
+,{"stream_name":"stdout","time":84.375921978,"data":"8,4096,vec8,True,0.000e+00,0,25.90,110.90,4.28\n"}
+,{"stream_name":"stdout","time":84.386970498,"data":"64,4096,vec8,True,3.906e-03,0,25.18,110.18,4.37\n"}
+,{"stream_name":"stdout","time":84.44417906,"data":"1024,4096,vec8,True,1.953e-03,0,100.18,738.08,7.37\n"}
+,{"stream_name":"stdout","time":84.456273056,"data":"64,900,scalar,True,9.766e-04,0,26.27,115.98,4.41\n"}
+,{"stream_name":"stdout","time":84.491232521,"data":"64,896,scalar,True,9.766e-04,0,25.23,111.76,4.43\n"}
+,{"stream_name":"stdout","time":84.491250374,"data":"\n"}
+,{"stream_name":"stdout","time":84.491255044,"data":"wrote /kaggle/working/rmsnorm_fp16.csv: 0 failed\n"}
+,{"stream_name":"stderr","time":92.930984774,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":92.931020357,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":93.365612593,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":93.36565256,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":94.303516829,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":95.808919749,"data":"[NbConvertApp] Writing 308369 bytes to __results__.html\n"}
+]
